@@ -2222,7 +2222,7 @@ html.js .util-bar {
 }
 
 html.js .header {
-  animation: navDrop 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: navDrop 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
 
 html.js .hero-card {
@@ -5954,4 +5954,25 @@ html.a11y-motion-off .to-top.is-launching .tt-ring img {
   width: 34px;
   height: 34px;
   transform: scale(1.1);
+}
+
+/* Current section in the top nav: orange and bold */
+.nav-links > a.active {
+  color: var(--orange);
+  font-weight: 800;
+}
+
+/* Current section in the top nav: orange and bold (stronger selector) */
+header .nav-links > a.active,
+header .nav-links > a.active:hover {
+  color: var(--orange) !important;
+  font-weight: 800 !important;
+}
+
+/* Header hides while scrolling down and returns when scrolling up */
+.header {
+  transition: transform 0.35s ease, box-shadow 0.3s ease;
+}
+.header.is-hidden {
+  transform: translateY(-100%);
 }
