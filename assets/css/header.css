@@ -1,0 +1,274 @@
+/* ==========================================================================
+   Header: "Search-forward" design (Figma node 178:236)
+   Row 1 (white): logos + project name on the left, search and Log in on the right.
+   Row 2 (navy): primary menu on the left, text size, contrast and language on the right.
+   ========================================================================== */
+:root {
+  --hdr-navy: #1b2b5b;
+  --hdr-accent: #ff8400;
+  --hdr-ink: #141a1f;
+  --hdr-muted: #4a5870;
+  --hdr-line: #d7dde7;
+  --hdr-gap: var(--gutter); /* same side margin as the page content, so the header lines up with the banner */
+}
+html { scroll-padding-top: 84px; zoom: var(--a11y-zoom, 1); }
+
+.site-header { background: var(--white); }
+
+/* ---------- Row 1 ---------- */
+.hdr-top { background: var(--white); border-bottom: 1px solid var(--hdr-line); }
+.hdr-top-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: var(--max);
+  min-height: 96px;
+  margin-inline: auto;
+  padding-inline: var(--hdr-gap);
+  padding-block: 14px;
+}
+
+/* Brand: logo lockup + project name */
+.hdr-brand { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.hdr-logos { display: flex; align-items: center; gap: 17px; flex-shrink: 0; }
+.hdr-logo-r img { display: block; width: 125px; height: 80px; object-fit: contain; }
+.hdr-pi img { display: block; width: 53px; height: 76px; object-fit: contain; }
+.hdr-div { width: 1px; height: 62px; background: #e3e6ee; }
+
+/* Search and Log in */
+.hdr-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.hdr-search { position: relative; width: 440px; height: 46px; }
+.hdr-search-icon { position: absolute; left: 16px; top: 12px; width: 22px; height: 22px; pointer-events: none; }
+.hdr-search input {
+  width: 100%;
+  height: 100%;
+  padding: 0 14px 0 48px;
+  border: 1px solid var(--hdr-line);
+  border-radius: 12px;
+  background: var(--white);
+  font: 600 14px/1 var(--font);
+  color: var(--hdr-ink);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.hdr-search input::placeholder { color: var(--hdr-muted); opacity: 1; }
+.hdr-search input::-webkit-search-cancel-button { display: none; }
+.hdr-search input:hover { border-color: #9aa8bf; }
+.hdr-search input:focus-visible { outline: 2px solid var(--hdr-navy); outline-offset: 2px; background: var(--white); }
+.hdr-results {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 80;
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 6px 0;
+  border-top: 3px solid var(--hdr-accent);
+  border-radius: 12px;
+  background: var(--white);
+  box-shadow: 0 20px 40px -16px rgba(27, 43, 91, 0.35);
+}
+.hdr-results[hidden] { display: none; }
+.hdr-results a { display: block; padding: 10px 18px; font-size: 15px; color: var(--hdr-navy); }
+.hdr-results small { display: block; font-size: 12px; color: var(--hdr-muted); }
+.hdr-results a:hover, .hdr-results a.is-active { background: #edf1f8; }
+.hdr-results .hdr-none { padding: 12px 18px; font-size: 15px; color: var(--hdr-muted); }
+
+.hdr-login {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 19px;
+  border-radius: 8px;
+  background: var(--hdr-accent);
+  color: var(--hdr-ink);
+  font: 700 14px/1 var(--font);
+  white-space: nowrap;
+  transition: transform 0.3s var(--ease-out), filter 0.2s ease;
+}
+.hdr-login:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+/* Menu button (phones and tablets only) */
+.hdr-toggle { display: none; position: relative; width: 44px; height: 44px; flex-shrink: 0; border-radius: 10px; }
+.hdr-toggle span {
+  position: absolute; left: 11px; right: 11px; height: 2px; border-radius: 2px; background: var(--hdr-navy);
+  transition: transform 0.4s var(--ease-out), opacity 0.3s, top 0.4s var(--ease-out);
+}
+.hdr-toggle span:nth-child(1) { top: 15px; }
+.hdr-toggle span:nth-child(2) { top: 21px; }
+.hdr-toggle span:nth-child(3) { top: 27px; }
+.hdr-toggle[aria-expanded="true"] span:nth-child(1) { top: 21px; transform: rotate(45deg); }
+.hdr-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.hdr-toggle[aria-expanded="true"] span:nth-child(3) { top: 21px; transform: rotate(-45deg); }
+
+/* ---------- Row 2: navy bar ---------- */
+.hdr-navbar { background: var(--hdr-navy); }
+.hdr-navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: var(--max);
+  min-height: 60px;
+  margin-inline: auto;
+  padding-inline: var(--hdr-gap);
+}
+.hdr-list { display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.hdr-link {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 8px;
+  color: var(--white);
+  font: 400 15px/1 var(--font);
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+.hdr-link:hover { background: rgba(255, 255, 255, 0.12); }
+.hdr-link:focus-visible, .hdr-chip:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+.hdr-item.is-current > .hdr-link { background: var(--hdr-accent); color: var(--hdr-ink); font-weight: 600; }
+
+/* Text size, contrast and language */
+.hdr-tools { display: flex; align-items: center; gap: 6px; }
+.hdr-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 9px;
+  border: 1px solid var(--hdr-muted);
+  border-radius: 6px;
+  color: var(--white);
+  font: 700 14px/1 var(--font);
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.hdr-chip--wide { padding: 0 10px; }
+.hdr-chip:hover { background: rgba(255, 255, 255, 0.12); }
+.hdr-chip[aria-pressed="true"] { background: var(--white); border-color: var(--white); color: var(--hdr-navy); }
+.lang-sep { opacity: 0.7; }
+
+/* ---------- Desktop: the white row slides away on scroll down, the navy bar stays pinned ---------- */
+@media (min-width: 1281px) {
+  .site-header.is-hidden {
+    transform: translateY(calc(-1 * var(--hdr-top-h, 109px)));
+    box-shadow: 0 10px 30px -18px rgba(27, 43, 91, 0.45);
+  }
+}
+/* Space between the navy bar and the first banner */
+.site-header + main > .hero { padding-top: clamp(20px, 2.2vw, 32px); }
+.scroll-progress { height: 3px; }
+
+/* ---------- Tablet and phone: compact top row, navy bar becomes the menu panel ---------- */
+@media (max-width: 1280px) {
+  html { scroll-padding-top: 28px; }
+  .hdr-top-inner { flex-wrap: wrap; gap: 10px 12px; min-height: 0; padding-block: 10px; }
+  .hdr-logo-r img { width: auto; height: 50px; }
+  .hdr-pi img { width: auto; height: 48px; }
+  .hdr-div { height: 40px; }
+  .hdr-logos { gap: 12px; }
+  .hdr-right { display: contents; }
+  .hdr-login { margin-left: auto; }
+  .hdr-toggle { display: block; }
+  .hdr-search { order: 5; flex: 1 1 100%; width: auto; }
+  .hdr-navbar { display: none; }
+  .hdr-navbar.is-open { display: block; }
+  .hdr-navbar-inner { flex-direction: column; align-items: stretch; gap: 0; min-height: 0; padding-block: 8px 18px; }
+  .hdr-list { flex-direction: column; align-items: stretch; gap: 2px; }
+  .hdr-link { height: 48px; font-size: 16px; }
+  .hdr-tools { flex-wrap: wrap; margin-top: 12px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.2); }
+}
+@media (max-width: 640px) {
+  .hdr-brand { gap: 10px; }
+  .hdr-logo-r img { height: 44px; }
+  .hdr-pi img { height: 42px; }
+  .hdr-div { height: 34px; }
+}
+
+/* ---------- High contrast + text size (set from the navy bar) ---------- */
+html.hc { --orange: #b34f00; --muted: #4a4a4a; --panel: #ffffff; --orange-tint: #ffffff; --hdr-accent: #ffffff; --hdr-ink: #000000; --hdr-muted: #ffffff; }
+html.hc .path-card, html.hc .event-card, html.hc .stat, html.hc .news-card { border: 2px solid #000; }
+html.hc a { text-decoration: underline; }
+html.hc .btn--primary { background: #000; color: #fff; }
+html.hc .hdr-login { background: #000; color: #fff; }
+html.hc .hdr-top { border-bottom-color: #000; }
+html.hc .hdr-search input { background: #fff; border-color: #000; color: #000; }
+html.hc .hdr-navbar { background: #000; }
+html.hc .hdr-item.is-current > .hdr-link { background: #fff; color: #000; }
+html.hc .hdr-chip { border-color: #fff; }
+
+/* ---------- Medium desktops (1281px to 1400px): tighter spacing so the menu and tools fit on one row ---------- */
+@media (min-width: 1281px) and (max-width: 1400px) {
+  .hdr-list { gap: 2px; }
+  .hdr-link { padding: 0 10px; }
+  .hdr-tools { gap: 4px; }
+}
+
+/* ==========================================================================
+   Current page in the navy bar (desktop): an orange underline on the bar's bottom edge,
+   not a filled block. Items are as tall as the bar so the line sits on its edge.
+   The phone menu is a vertical list and keeps its filled block. Demo headers B and C keep their own looks.
+   ========================================================================== */
+@media (min-width: 1281px) {
+  .site-header:not([data-hdr="b"]):not([data-hdr="c"]) .hdr-nav { display: flex; align-self: stretch; }
+  .site-header:not([data-hdr="b"]):not([data-hdr="c"]) .hdr-list { align-self: stretch; align-items: stretch; }
+  .site-header:not([data-hdr="b"]):not([data-hdr="c"]) .hdr-item { display: flex; }
+  .site-header:not([data-hdr="b"]):not([data-hdr="c"]) .hdr-link { height: auto; border-radius: 0; }
+  .site-header:not([data-hdr="b"]):not([data-hdr="c"]) .hdr-link { flex-direction: column; align-items: center; justify-content: center; transition: background-color 0.25s ease; }
+  /* Reserves the SemiBold width (from data-text) so the items do not shift when one turns SemiBold on hover */
+  .site-header:not([data-hdr="b"]):not([data-hdr="c"]) .hdr-link::after { content: attr(data-text); height: 0; overflow: hidden; visibility: hidden; font-weight: 600; pointer-events: none; user-select: none; }
+  .site-header:not([data-hdr="b"]):not([data-hdr="c"]) .hdr-link:hover, .site-header:not([data-hdr="b"]):not([data-hdr="c"]) .hdr-link:focus-visible { font-weight: 600; }
+  .site-header:not([data-hdr="b"]):not([data-hdr="c"]) .hdr-link:hover,
+  .site-header:not([data-hdr="b"]):not([data-hdr="c"]) .hdr-item.is-current > .hdr-link:hover { background: rgba(255, 255, 255, 0.1); }
+  .site-header:not([data-hdr="b"]):not([data-hdr="c"]) .hdr-item.is-current > .hdr-link { background: none; color: var(--white); box-shadow: inset 0 -3px 0 var(--hdr-accent); }
+  html.hc .site-header:not([data-hdr="b"]):not([data-hdr="c"]) .hdr-item.is-current > .hdr-link { background: none; color: #fff; box-shadow: inset 0 -3px 0 #fff; }
+}
+
+/* ==========================================================================
+   Text size and the accessibility icon beside the search box and Log in (desktop).
+   Phones and tablets keep them inside the menu panel. Each page carries both copies and one is hidden at every width.
+   ========================================================================== */
+.site-header[data-tools="top"] .hdr-tools--top { display: none; }
+
+@media (min-width: 1281px) {
+  .site-header[data-tools="top"] .hdr-tools--panel { display: none; }
+  .site-header[data-tools="top"] .hdr-tools--top { display: flex; flex-shrink: 0; gap: 8px; }
+
+  /* White row: the search box shrinks first, the tools and Log in keep their size */
+  .site-header[data-tools="top"] .hdr-right { flex-shrink: 1; min-width: 0; gap: 20px; }
+  .site-header[data-tools="top"] .hdr-search { width: 440px; flex: 0 1 auto; min-width: 200px; }
+
+  /* The text size buttons were made for the navy bar; on white they need dark text and borders */
+  .site-header[data-tools="top"] .hdr-tools--top .hdr-chip { height: 40px; padding: 0 12px; border-color: #c3cbdb; border-radius: 8px; background: var(--white); color: var(--hdr-navy); }
+  .site-header[data-tools="top"] .hdr-tools--top .hdr-chip:hover { background: #eef1f7; }
+  .site-header[data-tools="top"] .hdr-tools--top .hdr-chip:focus-visible { outline-color: var(--hdr-navy); }
+
+  /* The accessibility icon: a round navy button with a white figure on the white row */
+  .site-header[data-tools="top"] .hdr-tools--top .hdr-chip--a11y { padding: 0; border: 0; border-radius: 50%; background: var(--hdr-navy); color: var(--white); box-shadow: 0 6px 16px -8px rgba(27, 43, 91, 0.7); }
+  .site-header[data-tools="top"] .hdr-tools--top .hdr-chip--a11y:hover,
+  .site-header[data-tools="top"] .hdr-tools--top .hdr-chip--a11y[aria-expanded="true"] { background: var(--hdr-accent); color: var(--hdr-ink); }
+
+  html.hc .site-header[data-tools="top"] .hdr-tools--top .hdr-chip { border-color: #000; background: #fff; color: #000; }
+  html.hc .site-header[data-tools="top"] .hdr-tools--top .hdr-chip--a11y { background: #000; color: #fff; box-shadow: none; }
+}
+
+/* ==========================================================================
+   Log in in the navy bar (desktop). Phones and tablets keep it beside the menu button in the white row.
+   Each page carries both copies and one is hidden at every width.
+   ========================================================================== */
+.hdr-login--bar { display: none; }
+
+@media (min-width: 1281px) {
+  .site-header[data-login="bar"] .hdr-login--top { display: none; }
+  .site-header[data-login="bar"] .hdr-login--bar { display: inline-flex; flex-shrink: 0; margin-left: auto; }
+  html.hc .site-header[data-login="bar"] .hdr-login--bar { background: #fff; color: #000; }
+}
+
+/* Desktop: while the utility strip is tucked away it is also removed from the Tab order, so keyboard focus never lands on something
+   that is off-screen (that made the page jump). The Accessibility tab on the right edge is the keyboard route while scrolled. */
+@media (min-width: 1281px) {
+  .site-header .hdr-top { transition: visibility 0s; }
+  .site-header.is-hidden .hdr-top { visibility: hidden; transition: visibility 0s linear 0.4s; }
+}

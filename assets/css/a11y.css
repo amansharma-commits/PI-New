@@ -1,0 +1,266 @@
+/* ==========================================================================
+   Accessibility panel and the settings it switches on.
+   Built by assets/js/a11y.js. Settings are saved in the browser (localStorage).
+   ========================================================================== */
+
+/* ---------- The "Accessibility" button in the header ---------- */
+.hdr-chip--a11y { display: inline-flex; align-items: center; gap: 7px; padding: 0 12px; }
+.hdr-chip--a11y svg { width: 16px; height: 16px; flex-shrink: 0; }
+.hdr-chip[aria-expanded="true"] { background: var(--white); border-color: var(--white); color: var(--hdr-navy, #1b2b5b); }
+@media (min-width: 1281px) {
+  [data-hdr="c"] .hdr-chip[aria-expanded="true"] { background: var(--hdr-navy, #1b2b5b); border-color: var(--hdr-navy, #1b2b5b); color: var(--white); }
+}
+
+/* ---------- Panel (slides in from the right) ---------- */
+.a11y-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 400;
+  display: flex;
+  flex-direction: column;
+  width: min(400px, 100vw);
+  border-left: 4px solid #ff8400;
+  background: #fff;
+  color: #141a1f;
+  box-shadow: -24px 0 60px -20px rgba(10, 20, 50, 0.45);
+  font-family: var(--font, "Muli", sans-serif);
+  visibility: hidden;
+  transform: translateX(100%);
+  transition: transform 0.35s var(--ease-out, ease), visibility 0s linear 0.35s;
+}
+.a11y-drawer.is-open { visibility: visible; transform: none; transition: transform 0.35s var(--ease-out, ease); }
+.a11y-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  background: #1b2b5b;
+  color: #fff;
+}
+.a11y-head h2 { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.2; color: inherit; }
+.a11y-close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: #fff;
+  transition: background-color 0.2s ease;
+}
+.a11y-close:hover { background: rgba(255, 255, 255, 0.14); }
+.a11y-close svg { width: 20px; height: 20px; }
+.a11y-body { flex: 1; overflow-y: auto; padding: 8px 20px 20px; }
+.a11y-sec { padding: 16px 0 18px; border-bottom: 1px solid #e3e6ee; }
+.a11y-sec:last-child { border-bottom: 0; }
+.a11y-sec h3 { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: #4a5870; }
+.a11y-drawer button, .a11y-drawer a { font-family: inherit; }
+.a11y-drawer :focus-visible { outline: 3px solid #1b2b5b; outline-offset: 2px; }
+
+/* Text size */
+.a11y-size { display: flex; align-items: center; gap: 10px; }
+.a11y-size button {
+  flex: 1;
+  height: 46px;
+  border: 1px solid #d7dde7;
+  border-radius: 10px;
+  background: #fff;
+  color: #1b2b5b;
+  font: 700 16px/1 var(--font, sans-serif);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.a11y-size button:hover { background: #edf1f8; border-color: #9aa8bf; }
+.a11y-size button:disabled { opacity: 0.4; cursor: not-allowed; }
+.a11y-size output { min-width: 64px; text-align: center; font-size: 18px; font-weight: 700; color: #1b2b5b; }
+
+/* Colour themes */
+.a11y-themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.a11y-theme {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 6px 10px;
+  border: 2px solid #d7dde7;
+  border-radius: 12px;
+  background: #fff;
+  color: #141a1f;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.a11y-theme:hover { background: #f5f7fb; }
+.a11y-theme[aria-checked="true"] { border-color: #ff8400; background: #fff7ed; }
+.a11y-theme i {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 40px;
+  border-radius: 8px;
+  font: 800 18px/1 var(--font, sans-serif);
+  font-style: normal;
+}
+.a11y-theme .sw-default { background: #edf1f8; color: #1b2b5b; }
+.a11y-theme .sw-hc { background: #fff; color: #000; border: 3px solid #000; }
+.a11y-theme .sw-dark { background: #000; color: #ffe600; }
+
+/* On/off switches */
+.a11y-switches { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.a11y-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  color: #141a1f;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  transition: background-color 0.2s ease;
+}
+.a11y-switch:hover { background: #f5f7fb; }
+.a11y-switch small { display: block; font-size: 12px; font-weight: 400; color: #4a5870; }
+.a11y-switch .tg {
+  position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 26px;
+  border-radius: 999px;
+  background: #aab4c6;
+  transition: background-color 0.2s ease;
+}
+.a11y-switch .tg::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s var(--ease-out, ease);
+}
+.a11y-switch[aria-checked="true"] .tg { background: #1b2b5b; }
+.a11y-switch[aria-checked="true"] .tg::after { transform: translateX(18px); }
+
+/* Read aloud */
+.a11y-read { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.a11y-read button, .a11y-reset {
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #1b2b5b;
+  border-radius: 10px;
+  background: #fff;
+  color: #1b2b5b;
+  font: 700 14px/1.2 var(--font, sans-serif);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.a11y-read button:hover, .a11y-reset:hover { background: #1b2b5b; color: #fff; }
+.a11y-read button[data-act="stop"] { grid-column: 1 / -1; border-color: #aab4c6; color: #4a5870; }
+.a11y-read button:disabled { opacity: 0.45; cursor: not-allowed; }
+.a11y-status { min-height: 20px; margin: 10px 0 0; font-size: 13px; line-height: 1.4; color: #4a5870; }
+.a11y-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-top: 1px solid #e3e6ee;
+  background: #f5f7fb;
+}
+.a11y-foot a { font-size: 14px; font-weight: 700; color: #1b2b5b; text-decoration: underline; text-underline-offset: 3px; }
+.a11y-foot a:hover { color: #ff8400; }
+@media (max-width: 480px) {
+  .a11y-drawer { width: 100vw; border-left: 0; }
+}
+
+/* ---------- Reading guide (a band that follows the pointer or the focused item) ---------- */
+.a11y-guide {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 40%;
+  z-index: 350;
+  height: 48px;
+  border-top: 2px solid rgba(20, 26, 31, 0.6);
+  border-bottom: 2px solid rgba(20, 26, 31, 0.6);
+  background: rgba(255, 230, 0, 0.26);
+  pointer-events: none;
+}
+.a11y-guide[hidden] { display: none; }
+
+/* ---------- Settings applied to the page ---------- */
+html.a11y-links a {
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 3px !important;
+  outline: 2px solid #ff8400;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+html.a11y-heads :is(h1, h2, h3, h4, h5, h6) {
+  background: #fff3c4 !important;
+  color: #141a1f !important;
+  outline: 2px dashed #1b2b5b;
+  outline-offset: 4px;
+}
+html.a11y-lines body,
+html.a11y-lines :is(p, li, dd, dt, blockquote, td, label, small, figcaption) { line-height: 1.9 !important; }
+html.a11y-letters:not(.translated-ltr) body * { letter-spacing: 0.06em !important; word-spacing: 0.14em !important; }
+html.a11y-cursor,
+html.a11y-cursor * {
+  cursor: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l15 9-6.5 1.5L15 20l-3 1-3-7.5L4 17z' fill='black' stroke='white' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, auto !important;
+}
+html.a11y-still *,
+html.a11y-still *::before,
+html.a11y-still *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* ---------- Dark theme: yellow text on black ---------- */
+html.a11y-dark body,
+html.a11y-dark :where(body *):not(img):not(video):not(iframe):not(svg):not(svg *) {
+  background-color: #000 !important;
+  background-image: none !important;
+  color: #ffe600 !important;
+  border-color: #ffe600 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+html.a11y-dark a:not(.btn), html.a11y-dark a:not(.btn) * { color: #7fd7ff !important; text-decoration: underline !important; }
+html.a11y-dark :is(button, .btn, .hdr-login, .hdr-chip, input, select, textarea) { border: 2px solid #ffe600 !important; }
+html.a11y-dark :focus-visible { outline: 3px solid #fff !important; outline-offset: 2px; }
+html.a11y-dark img[src$=".png"] { background-color: #fff !important; border-radius: 6px; }
+html.a11y-dark .hdr-search-icon, html.a11y-dark .hdrb-search-btn img { filter: invert(1); }
+html.a11y-dark svg path, html.a11y-dark svg circle, html.a11y-dark svg rect { stroke: #ffe600 !important; }
+html.a11y-dark .a11y-theme .sw-default { background: #edf1f8 !important; color: #1b2b5b !important; }
+html.a11y-dark .a11y-theme .sw-hc { background: #fff !important; color: #000 !important; }
+html.a11y-dark .a11y-guide { background: rgba(255, 230, 0, 0.22) !important; border-color: #ffe600 !important; }
+
+/* ---------- Accessibility statement page ---------- */
+.stmt { max-width: 860px; margin-inline: auto; padding: 48px var(--gutter, 24px) 72px; }
+.stmt h1 { margin: 0 0 8px; font-size: clamp(30px, 4vw, 44px); line-height: 1.15; color: var(--navy, #1b2b5b); }
+.stmt .stmt-meta { margin: 0 0 32px; color: #4a5870; }
+.stmt h2 { margin: 36px 0 10px; font-size: 24px; line-height: 1.25; color: var(--navy, #1b2b5b); }
+.stmt p, .stmt li { font-size: 17px; line-height: 1.7; }
+.stmt ul { margin: 0 0 8px; padding-left: 22px; }
+.stmt li { margin-bottom: 6px; }
+.stmt a { color: var(--navy, #1b2b5b); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+.stmt kbd { padding: 1px 7px; border: 1px solid #aab4c6; border-radius: 5px; background: #f5f7fb; font: 700 14px/1.4 var(--font, sans-serif); }
+.stmt .stmt-note { padding: 14px 18px; border-left: 4px solid #ff8400; border-radius: 4px; background: #fff7ed; }
+
+/* Dark theme: the panel's switches keep a visible track, yellow when on */
+html.a11y-dark .a11y-switch .tg { border: 2px solid #ffe600 !important; }
+html.a11y-dark .a11y-switch .tg::after { background: #ffe600; }
+html.a11y-dark .a11y-switch[aria-checked="true"] .tg { background: #ffe600 !important; }
+html.a11y-dark .a11y-switch[aria-checked="true"] .tg::after { background: #000; }
+html.a11y-dark .a11y-theme[aria-checked="true"] { border-color: #fff !important; }

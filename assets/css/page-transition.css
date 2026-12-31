@@ -1,0 +1,25 @@
+/* ==========================================================================
+   Page transitions: clicking a link to another page fades the content out for a moment, and the next page
+   eases in. The header stays where it is. Paused animations and "reduce motion" turn it all off.
+   (assets/js/page-transition.js adds html.pi-fade; without JavaScript the pages simply load as usual.)
+   ========================================================================== */
+@keyframes pi-page-in { from { opacity: 0; transform: translateY(14px); } }
+
+html.pi-fade main, html.pi-fade .site-footer { animation: pi-page-in 460ms cubic-bezier(.16, 1, .3, 1) backwards; }
+
+html.pi-fade.pi-leaving main,
+html.pi-fade.pi-leaving .site-footer {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 150ms cubic-bezier(.4, 0, 1, 1), transform 150ms cubic-bezier(.4, 0, 1, 1);
+  pointer-events: none;
+}
+
+html.pi-still main, html.pi-still .site-footer,
+html.a11y-still main, html.a11y-still .site-footer { animation: none; }
+html.a11y-still.pi-leaving main, html.a11y-still.pi-leaving .site-footer { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.pi-fade main, html.pi-fade .site-footer { animation: none; }
+  html.pi-fade.pi-leaving main, html.pi-fade.pi-leaving .site-footer { transition: none; transform: none; }
+}

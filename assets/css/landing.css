@@ -1,0 +1,26 @@
+/* Landing pages (PI Digital, Mother's Grace) */
+.lp-hero { padding-top: 24px; }
+.lp-hero-card {
+  position: relative; border-radius: var(--radius-lg); overflow: hidden;
+  min-height: 460px; display: flex; align-items: flex-end; background: #1b2b5b;
+}
+.lp-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; }
+.lp-hero-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,31,68,.88), rgba(10,31,68,.1) 70%); }
+.lp-hero-copy { position: relative; z-index: 1; padding: clamp(24px, 5vw, 64px); color: #fff; max-width: 760px; }
+.lp-kicker { margin: 0 0 10px; font-weight: 700; letter-spacing: .16em; font-size: 13px; color: #ffb14d; }
+.lp-title { margin: 0; font-size: clamp(36px, 5vw, 64px); line-height: 1.05; font-weight: 700; }
+.lp-lead { margin: 16px 0 24px; font-size: clamp(16px, 1.6vw, 20px); line-height: 1.5; color: rgba(255,255,255,.9); }
+.lp-hero-copy .btn--outline { color: #fff; border-color: #fff; }
+.lp-hero-copy .btn-row { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.lp-jump { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 28px; }
+.lp-jump a {
+  font-size: 14px; font-weight: 700; color: var(--ink); background: var(--panel);
+  border-radius: 999px; padding: 8px 16px; text-decoration: none; transition: background .2s, color .2s;
+}
+.lp-jump a:hover { background: var(--orange); color: #fff; }
+
+.lp-section { padding: clamp(48px, 7vw, 96px) 0; scroll-margin-top: calc(var(--header-h) - 20px); }
+.lp-section--alt { background: var(--orange-tint); }
+.lp-eyebrow { margin: 0 0 8px; font-weight: 700; letter-spacing: .16em; color: var(--muted); font-size: 13px; }
+.lp-text { max-width: 760px; margin: 16px 0 0; font-size: 18px; line-height: 1.65; color: var(--ink-soft); }

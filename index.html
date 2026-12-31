@@ -1,571 +1,671 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Project Inclusion — Every Child Can Learn</title>
-  <meta name="description" content="Project Inclusion, an initiative of the Sri Aurobindo Society, empowers teachers and special educators to create inclusive learning environments.">
-  <link rel="stylesheet" href="css/fonts-muli.css">
-  <link rel="stylesheet" href="css/styles.css?v=5">
-  <link rel="stylesheet" href="css/section-1.css">
-  <link rel="stylesheet" href="css/section-2.css">
-  <link rel="stylesheet" href="css/section-3.css">
-  <link rel="stylesheet" href="css/section-4.css?v=4">
-  <link rel="stylesheet" href="css/section-5.css?v=4">
-  <link rel="stylesheet" href="css/home-motion.css">
-  <link rel="stylesheet" href="css/impact.css?v=34">
-  <style>
-    /* One-page navigation: keep anchored sections clear of the fixed header */
-    section[id], footer[id] { scroll-margin-top: 90px; }
-  </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project Inclusion | Sri Aurobindo Society</title>
+  <link rel="icon" type="image/png" href="assets/img/pi-logo.png" />
+  <link rel="apple-touch-icon" href="assets/img/pi-logo.png" />
+  <meta name="description" content="Project Inclusion (PI), an initiative of Sri Aurobindo Society-Rupantar, works to strengthen inclusive education across India's school systems." />
+  <meta name="theme-color" content="#ff8400" />
+  <link rel="preload" href="assets/fonts/muli/Muli-Regular.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="assets/fonts/muli/Muli-Bold.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="stylesheet" href="assets/css/fonts-muli.css" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=5" />
+  <link rel="stylesheet" href="assets/css/footer.css?v=5" />
+  <link rel="stylesheet" href="assets/css/home.css?v=105" />
+  <link rel="stylesheet" href="assets/css/workshops.css?v=33" />
+  <link rel="stylesheet" href="assets/css/header.css?v=45" />
+  <link rel="stylesheet" href="assets/css/header-b.css?v=25" />
+  <link rel="stylesheet" href="assets/css/header-extras.css?v=6" />
+  <link rel="stylesheet" href="assets/css/a11y.css?v=2" />
+  <link rel="stylesheet" href="assets/css/a11y-panel2.css?v=8" />
+  <link rel="stylesheet" href="assets/css/a11y-drawer.css?v=15" />
+  <link rel="stylesheet" href="assets/css/page-transition.css?v=4" />
+  <script src="assets/js/page-transition.js?v=6"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
-  <div class="util-bar">
-    <div class="util-group">
-      <span class="util-item"><img src="assets/icons/map-pin.svg" alt="">New Delhi, India</span>
-      <span class="util-item"><img src="assets/icons/phone.svg" alt="">+91 11 2680 7700</span>
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top" data-hdr="b">
+    <!-- Row 1: thin navy strip with the project line, text size and the Accessibility button -->
+    <div class="hdr-top">
+      <div class="hdr-top-inner">
+        <p class="hdrb-initiative">An initiative of Sri Aurobindo Society - Rupantar</p>
+        <div class="hdrb-strip-right"><div class="hdr-ql"><button class="hdr-ql-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="hdr-ql-menu">Quick Links<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="hdr-ql-menu" id="hdr-ql-menu" hidden><li><a href="pi-digital.html">PI Digital App</a></li><li><a href="mothers-grace.html">Mother&rsquo;s Grace Centre</a></li><li><a href="#workshops">Training and Event Calendar</a></li><li><a href="#workshops">Doubt Clearing Session</a></li><li><a href="#impact">Impact and Annual Reports</a></li><li><a href="https://rupantar.in/partner" target="_blank" rel="noopener noreferrer">Connect for CSR<span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="#contact">Contact Us</a></li></ul></div><span class="hdr-sep" aria-hidden="true"></span><div class="hdr-tools" role="group" aria-label="Accessibility">
+          <button class="hdr-chip" type="button" data-a11y="minus" aria-label="Decrease text size">A&minus;</button>
+          <button class="hdr-chip" type="button" data-a11y="reset" aria-label="Reset text size">A</button>
+          <button class="hdr-chip" type="button" data-a11y="plus" aria-label="Increase text size">A+</button>
+          <button class="hdr-chip hdr-chip--a11y" type="button" data-a11y-open aria-haspopup="dialog" aria-expanded="false" aria-controls="a11y-drawer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18v2z"/></svg>Accessibility</button>
+        </div></div>
+      </div>
     </div>
-    <div class="util-group">
-      <span class="util-item"><img src="assets/icons/globe.svg" alt="">English<img class="caret" src="assets/icons/caret.svg" alt=""></span>
+
+    <!-- Row 2: logos, primary navigation and Log in (the menu button appears on tablets and phones) -->
+    <div class="hdrb-main">
+      <div class="hdrb-main-inner">
+        <div class="hdr-logos">
+          <a class="hdr-logo-r" href="https://rupantar.in/" target="_blank" rel="noopener noreferrer" aria-label="Rupantar (opens in a new tab)">
+            <img src="assets/img/header-rupantar-logo.png" alt="" width="197" height="126" />
+          </a>
+          <span class="hdr-div" aria-hidden="true"></span>
+          <a class="hdr-pi" href="#top" aria-label="Project Inclusion home">
+            <img src="assets/img/header-pi-logo.png" alt="" width="114" height="164" />
+          </a>
+        </div>
+        <nav class="hdr-nav hdrb-nav" id="site-nav" aria-label="Primary">
+          <ul class="hdr-list">
+            <li class="hdr-item is-current"><a class="hdr-link" href="#top" aria-current="page">Home</a></li>
+            <li class="hdr-item"><a class="hdr-link" href="about-us.html">About Us</a></li>
+            <li class="hdr-item"><a class="hdr-link" href="children-families.html">Children &amp; Families</a></li>
+            <li class="hdr-item"><a class="hdr-link" href="schools-organisations.html">Schools &amp; Organisations</a></li>
+            <li class="hdr-item"><a class="hdr-link" href="professional-development.html">Professional Development</a></li>
+            <li class="hdr-item"><a class="hdr-link" href="resources.html">Resources</a></li>
+          </ul>
+          <div class="hdrb-panel-extra"><div class="hdr-ql"><button class="hdr-ql-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="hdr-ql-menu-m">Quick Links<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="hdr-ql-menu" id="hdr-ql-menu-m" hidden><li><a href="pi-digital.html">PI Digital App</a></li><li><a href="mothers-grace.html">Mother&rsquo;s Grace Centre</a></li><li><a href="#workshops">Training and Event Calendar</a></li><li><a href="#workshops">Doubt Clearing Session</a></li><li><a href="#impact">Impact and Annual Reports</a></li><li><a href="https://rupantar.in/partner" target="_blank" rel="noopener noreferrer">Connect for CSR<span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="#contact">Contact Us</a></li></ul></div></div>
+          <div class="hdr-tools hdrb-panel-tools" role="group" aria-label="Accessibility">
+            <button class="hdr-chip" type="button" data-a11y="minus" aria-label="Decrease text size">A&minus;</button>
+            <button class="hdr-chip" type="button" data-a11y="reset" aria-label="Reset text size">A</button>
+            <button class="hdr-chip" type="button" data-a11y="plus" aria-label="Increase text size">A+</button>
+            <button class="hdr-chip hdr-chip--a11y" type="button" data-a11y-open aria-haspopup="dialog" aria-expanded="false" aria-controls="a11y-drawer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18v2z"/></svg>Accessibility</button>
+          </div>
+        </nav>
+        <div class="hdrb-actions">
+          <a class="hdr-login" href="https://piapp.projectinclusion.in/auth">Log in</a>
+          <button class="hdr-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+        </div>
+      </div>
     </div>
-  </div>
-
-  <header class="header">
-    <a href="index.html" class="brand">
-      <img src="assets/images/logo.png" alt="Project Inclusion logo">
-      <span class="brand-text"><span>PROJECT</span><span>INCLUSION</span></span>
-    </a>
-
-    <nav class="nav-links" id="navLinks">
-      <a href="#section-1">About Us</a>
-      <a href="#impact">Impact</a>
-      <a href="#partners">Our Partners</a>
-      <a href="#contact">Contact Us</a>
-    </nav>
-
-    <a href="https://piapp.projectinclusion.in/auth" class="btn btn-login" target="_blank" rel="noopener noreferrer">Log in</a>
-
-    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
   </header>
 
-  <main>
+  <main id="main">
 
-    <!-- Hero -->
-    <section class="hero">
+    <!-- ============ HERO ============ -->
+    <section class="hero container" id="top-banner" aria-roledescription="carousel" aria-label="Project Inclusion highlights">
       <div class="hero-card">
-        <div class="hero-slides">
-          <img class="active" src="assets/images/pi-old-banner-conference.webp" alt="">
-          <img src="assets/images/pi-old-banner-schoolgirls.webp" alt="">
-          <img src="assets/images/pi-old-banner-classroom.webp" alt="">
-        </div>
-        <div class="hero-scrim"></div>
 
-        <div class="hero-content">
-                  <div class="hero-copies">
-    <div class="hero-copy-slide active" aria-hidden="false">
-      <span class="hero-badge">CHANGE THE LIFE, CHANGE THE WORLD</span>
-      <div class="hero-copy">
-        <h1>Building the capacity of India’s education system to become inclusive</h1>
-        <div class="hero-ctas">
-          <a href="#section-1" class="btn btn-orange btn-lg">Learn More</a>
-        </div>
-      </div>
-    </div>
-    <div class="hero-copy-slide" aria-hidden="true">
-      <span class="hero-badge">PROJECT INCLUSION</span>
-      <div class="hero-copy">
-        <h1>Creating equal learning opportunities to include every child in the classroom</h1>
-        <div class="hero-ctas">
-          <a href="https://www.youtube.com/watch?v=8eh2AEpf5M8" class="btn btn-ghost" data-video-open data-video="https://www.youtube.com/embed/8eh2AEpf5M8" data-poster="assets/images/pi-old-banner-schoolgirls.webp" aria-label="Watch story"><img src="assets/icons/play-circle.svg" alt="">Watch story</a>
-        </div>
-      </div>
-    </div>
-    <div class="hero-copy-slide" aria-hidden="true">
-      <span class="hero-badge">PROJECT INCLUSION</span>
-      <div class="hero-copy">
-        <h1>Building supportive environment for children with Learning Difficulties</h1>
-        <div class="hero-ctas">
-          <a href="https://www.youtube.com/watch?v=wF8nj9JDhLU" class="btn btn-ghost" data-video-open data-video="https://www.youtube.com/embed/wF8nj9JDhLU" data-poster="assets/images/pi-old-banner-classroom.webp" aria-label="Watch story"><img src="assets/icons/play-circle.svg" alt="">Watch story</a>
-        </div>
-      </div>
-    </div>
-        </div>
-
-        <div class="carousel">
-            <div class="carousel-left">
-              <span class="carousel-count">01/03</span>
-              <div class="segments">
-                <i class="on"></i><i></i><i></i>
-              </div>
-            </div>
-            <div class="carousel-nav">
-              <button class="nav-btn" aria-label="Previous"><img class="flip" src="assets/icons/chevron-right.svg" alt=""></button>
-              <button class="nav-btn" aria-label="Next"><img src="assets/icons/chevron-right.svg" alt=""></button>
-            </div>
+        <!-- Banner 1 -->
+        <div class="hero-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 3">
+          <div class="hero-media" aria-hidden="true">
+            <img src="assets/img/banner-girl-classroom.webp" alt="" />
           </div>
+          <div class="hero-copy">
+            <h1 class="hero-title" style="--d: 0.15s">Building the capacity of India&rsquo;s education system to become inclusive</h1>
+          </div>
+        </div>
+
+        <!-- Banner 2 -->
+        <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
+          <div class="hero-media" aria-hidden="true">
+            <img src="assets/img/banner-schoolgirls.webp" alt="" />
+          </div>
+          <div class="hero-copy">
+            <h2 class="hero-title" style="--d: 0.15s">Creating equal learning opportunities to include every child in the classroom</h2>
+            <button class="btn btn--primary hero-btn" type="button" data-video="https://www.youtube.com/watch?v=8eh2AEpf5M8" style="--d: 0.45s">Watch story</button>
+          </div>
+        </div>
+
+        <!-- Banner 3 -->
+        <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true">
+          <div class="hero-media" aria-hidden="true">
+            <img src="assets/img/banner-classroom.webp" alt="" />
+          </div>
+          <div class="hero-copy">
+            <h2 class="hero-title" style="--d: 0.15s">Building supportive environment for children with Learning Difficulties</h2>
+            <button class="btn btn--primary hero-btn" type="button" data-video="https://www.youtube.com/watch?v=wF8nj9JDhLU" style="--d: 0.45s">Watch story</button>
+          </div>
+        </div>
+
+        <div class="hero-controls">
+          <button class="hero-ctl hero-arrow" type="button" data-step="-1" aria-label="Previous banner"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 4.5 6.5 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="hero-dots" role="tablist" aria-label="Choose banner">
+            <button class="dot is-active" type="button" role="tab" aria-selected="true" aria-label="Show banner 1"></button>
+            <button class="dot" type="button" role="tab" aria-selected="false" aria-label="Show banner 2"></button>
+            <button class="dot" type="button" role="tab" aria-selected="false" aria-label="Show banner 3"></button>
+          </div>
+          <button class="hero-ctl hero-arrow" type="button" data-step="1" aria-label="Next banner"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8 4.5l5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </div>
     </section>
 
-    <!-- Section 1: Making Inclusive Education Possible at Scale -->
-    <section class="s1" id="section-1">
-      <div class="s1-head">
-        <p class="eyebrow">WHO WE ARE</p>
-        <span class="rule"></span>
-        <h2 class="s1-title">Making <span class="hl">Inclusive</span> Education Possible at Scale</h2>
+    <!-- ============ PROJECT OVERVIEW + VIDEO ============ -->
+    <section class="mission container" id="overview">
+      <div class="mission-copy">
+        <h2 class="display display--orange" data-reveal style="--d: 0s">Making Inclusive Education Possible at Scale</h2>
+        <p class="mission-text" data-reveal style="--d: 0.15s">Project Inclusion (PI), an initiative of Sri Aurobindo Society-Rupantar, works to strengthen inclusive education across India’s school systems. We focus on large-scale teacher capacity building, professional support and institutional partnerships. This enables educators, families and education systems to create learning environments where children with Neurodevelopmental Disorders (NDDs) can learn and thrive.</p>
       </div>
 
-      <div class="s1-grid">
-        <div class="s1-copy">
-          <p class="s1-lead">Project Inclusion (PI), an initiative of Sri Aurobindo Society-Rupantar, works to strengthen inclusive education across India's school systems. We focus on large-scale teacher capacity building, professional support and institutional partnerships. This enables educators, families and education systems to create learning environments where children with Neurodevelopmental Disorders (NDDs) can learn and thrive.</p>
-          <div class="s1-ctas">
-            <a href="#impact" class="btn btn-orange btn-lg">See our impact</a>
-            <a href="https://play.google.com/store/search?q=project%20inclusion&amp;c=apps&amp;hl=en_IN" class="link-cta" target="_blank" rel="noopener noreferrer">Explore the PI App</a>
-            <a href="#contact" class="link-cta"><span class="s1-link-text">Visit us</span><img src="assets/icons/arrow-right.svg" alt=""></a>
-          </div>
-        </div>
+      <!-- Set data-video to the video's YouTube / MP4 link and the button plays it in a pop-up player.
+           Until then the pop-up shows the poster image. -->
+      <button class="thumb" type="button" data-reveal style="--d: 0.15s" aria-label="Open Project Inclusion video" data-video="https://www.youtube.com/watch?v=WpKLoYun4mQ">
+        <img class="thumb-img" src="assets/img/video-thumbnail.webp" alt="" />
+        <span class="thumb-scrim" aria-hidden="true"></span>
+        <span class="play-btn" aria-hidden="true">
+          <img src="assets/img/play.svg" alt="" width="28" height="28" />
+        </span>
+      </button>
+    </section>
 
-        <div class="s1-video">
-          <button class="s1-play" type="button" data-video-open data-video="https://www.youtube.com/embed/WpKLoYun4mQ" data-poster="assets/images/pi-old-video-thumbnail.webp" aria-label="Play video: Project Inclusion">
-            <img class="s1-poster" src="assets/images/pi-old-video-thumbnail.webp" alt="">
-            <span class="s1-play-btn" aria-hidden="true"></span>
+    
+    <!-- ============ HOW CAN WE SUPPORT YOU? ============ -->
+    <section class="support container" id="support" aria-labelledby="support-title">
+      <div class="section-head" data-reveal>
+        <h2 class="display display--orange" id="support-title">How Can We Support You?</h2>
+        <p class="lead">Tell us who you are and we will point you to the right tools, training and community.</p>
+      </div>
+      <!-- Photos are placeholders: replace assets/img/support-*.webp with programme photos (landscape, about 960 x 420) -->
+      <div class="path-grid path-grid--4" data-paths data-tone="navy">
+
+        <article class="path-card" data-reveal style="--d: 0ms">
+          <span class="path-icon path-icon--photo"><img src="assets/img/support-families-face.webp" alt="" width="240" height="240" loading="lazy" decoding="async" /></span>
+          <h3 class="path-title">Children &amp; Families</h3>
+          <div class="path-more" id="path-more-1"><div class="path-more-in">
+            <img class="path-photo" src="assets/img/support-families.webp" alt="" width="960" height="420" loading="lazy" decoding="async" />
+            <p class="path-text">Understand your child&rsquo;s developmental and learning needs, access professional guidance, explore therapy services and discover practical strategies to support your child at home.</p>
+            <a class="text-link" href="children-families.html">Explore Family Support<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3.5 10h12M11 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div></div>
+        </article>
+
+        <article class="path-card" data-reveal style="--d: 90ms">
+          <span class="path-icon path-icon--photo"><img src="assets/img/support-schools-face.webp" alt="" width="240" height="240" loading="lazy" decoding="async" /></span>
+          <h3 class="path-title">Schools &amp; Organisations</h3>
+          <div class="path-more" id="path-more-2"><div class="path-more-in">
+            <img class="path-photo" src="assets/img/support-schools.webp" alt="" width="960" height="420" loading="lazy" decoding="async" />
+            <p class="path-text">Create inclusive learning environments through institutional capacity building, Resource Rooms, school-based interventions and collaborative partnerships.</p>
+            <a class="text-link" href="schools-organisations.html#partnerships">Explore Institutional Support<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3.5 10h12M11 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div></div>
+        </article>
+
+        <article class="path-card" data-reveal style="--d: 180ms">
+          <span class="path-icon path-icon--photo"><img src="assets/img/support-therapy-face.webp" alt="" width="240" height="240" loading="lazy" decoding="async" /></span>
+          <h3 class="path-title">Therapy Professionals</h3>
+          <div class="path-more" id="path-more-3"><div class="path-more-in">
+            <img class="path-photo" src="assets/img/support-therapy.webp" alt="" width="936" height="502" loading="lazy" decoding="async" />
+            <p class="path-text">Enhance your expertise through specialised training, CRE programmes, certification opportunities and collaborative professional learning.</p>
+            <a class="text-link" href="professional-development.html">Explore Professional Opportunities<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3.5 10h12M11 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div></div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ OUR PROGRAMMES ============ -->
+    <section class="programmes" id="programmes" aria-labelledby="programmes-title">
+      <div class="programmes-inner container">
+      <div class="section-head" data-reveal>
+        <h2 class="display display--orange" id="programmes-title">Our Programmes</h2>
+        <p class="lead">Three ways Project Inclusion reaches teachers, families and professionals.</p>
+      </div>
+      <div class="pe" data-prog-tabs data-reveal>
+        <div class="pe-tabs" role="tablist" aria-label="Our programmes" aria-orientation="vertical">
+        <button class="pe-tab" type="button" role="tab" id="prog-tab-1" aria-selected="true" aria-controls="prog-panel-1" tabindex="0">
+          <span class="pe-tab-logo pe-tab-logo--pi" aria-hidden="true"><img src="assets/img/pi-logo.png" alt="" width="44" height="44" /></span>
+          <span class="pe-tab-t"><strong>PI Digital</strong><small>Empowering through technology</small></span>
+          <span class="pe-tab-go" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3.5 10h12M11 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <button class="pe-tab" type="button" role="tab" id="prog-tab-2" aria-selected="false" aria-controls="prog-panel-2" tabindex="-1">
+          <span class="pe-tab-logo pe-tab-logo--book" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 12c-3.6-2.6-8.2-3.6-13-3v25c4.8-.6 9.4.4 13 3 3.6-2.6 8.2-3.6 13-3V9c-4.8-.6-9.4.4-13 3zM24 12v25" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="pe-tab-t"><strong>Resource Rooms</strong><small>Strengthening inclusive schools</small></span>
+          <span class="pe-tab-go" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3.5 10h12M11 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <button class="pe-tab" type="button" role="tab" id="prog-tab-3" aria-selected="false" aria-controls="prog-panel-3" tabindex="-1">
+          <span class="pe-tab-logo pe-tab-logo--mg" aria-hidden="true"><img src="assets/img/mothers-grace-logo.png" alt="" width="44" height="44" /></span>
+          <span class="pe-tab-t"><strong>Mother&rsquo;s Grace</strong><small>Child Development Centres</small></span>
+          <span class="pe-tab-go" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3.5 10h12M11 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        </div>
+        <div class="pe-panels">
+        <article class="pe-panel" role="tabpanel" id="prog-panel-1" aria-labelledby="prog-tab-1">
+          <div class="pe-media"><img src="assets/img/banner-classroom.webp" alt="" loading="lazy" /><span class="pe-count" aria-hidden="true">01<i> / 03</i></span></div>
+          <div class="pe-body">
+            <h3 class="pe-title">Project Inclusion Digital</h3>
+            <p class="pe-text">A digital platform for teachers and parents to understand diverse learning needs, identify challenges early and access appropriate interventions.</p>
+            <ul class="pe-list">
+              <li><span class="pe-check"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5.5 10.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Capacity-building modules</li>
+              <li><span class="pe-check"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5.5 10.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Screening and identification</li>
+              <li><span class="pe-check"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5.5 10.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Individualised intervention strategies</li>
+              <li><span class="pe-check"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5.5 10.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Teaching-learning resources</li>
+              <li><span class="pe-check"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5.5 10.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Progress monitoring</li>
+              <li><span class="pe-check"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5.5 10.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Teacher and parent engagement</li>
+            </ul>
+            <div class="pe-actions">
+                <a class="btn btn--primary" href="pi-digital.html">Access the App<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3.5 10h12M11 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="pe-panel" role="tabpanel" id="prog-panel-2" aria-labelledby="prog-tab-2">
+          <div class="pe-media"><img src="assets/img/banner-girl-classroom.webp" alt="" loading="lazy" /><span class="pe-count" aria-hidden="true">02<i> / 03</i></span></div>
+          <div class="pe-body">
+            <h3 class="pe-title">Resource Rooms</h3>
+            <p class="pe-text">Dedicated school-based learning spaces providing individualised educational support and promoting participation in mainstream classrooms.</p>
+            <ul class="pe-list">
+              <li><span class="pe-check"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5.5 10.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Identification and assessment</li>
+              <li><span class="pe-check"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5.5 10.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Individualised learning plans</li>
+              <li><span class="pe-check"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5.5 10.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Special education support</li>
+              <li><span class="pe-check"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5.5 10.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Teaching-learning materials</li>
+              <li><span class="pe-check"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5.5 10.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Academic and functional skills</li>
+              <li><span class="pe-check"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5.5 10.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Teacher and parent collaboration</li>
+            </ul>
+            <div class="pe-actions">
+                <a class="btn btn--primary" href="schools-organisations.html#resource-rooms">Explore Resource Rooms<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3.5 10h12M11 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="pe-panel" role="tabpanel" id="prog-panel-3" aria-labelledby="prog-tab-3">
+          <div class="pe-media"><img src="assets/img/banner-schoolgirls.webp" alt="" loading="lazy" /><span class="pe-count" aria-hidden="true">03<i> / 03</i></span></div>
+          <div class="pe-body">
+            <h3 class="pe-title">Mother&rsquo;s Grace</h3>
+            <p class="pe-text">Multi-intervention rehabilitation and child development centres offering specialised assessment, therapy and family-centred support.</p>
+            <ul class="pe-list">
+              <li><span class="pe-check"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5.5 10.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Psychological assessments</li>
+              <li><span class="pe-check"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5.5 10.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Occupational therapy and physiotherapy</li>
+              <li><span class="pe-check"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5.5 10.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Speech and language therapy</li>
+              <li><span class="pe-check"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5.5 10.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Special education</li>
+              <li><span class="pe-check"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5.5 10.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Counselling and parental guidance</li>
+              <li><span class="pe-check"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5.5 10.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Home-based intervention support</li>
+            </ul>
+            <div class="pe-actions">
+                <a class="btn btn--primary" href="mothers-grace.html">Explore Mother&rsquo;s Grace<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3.5 10h12M11 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </div>
+        </article>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ============ IMPACT ============ -->
+    <section class="impact container" id="impact" aria-labelledby="impact-title">
+      <div class="section-head" data-reveal>
+        <h2 class="display display--orange" id="impact-title">Our Impact</h2>
+        <p class="lead">Building educator capacity, strengthening intervention, and supporting early identification</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat" data-reveal style="--d: 0ms"><p class="stat-num" data-count="400" data-suffix="K+">400K+</p><p class="stat-label">Total Teachers Oriented</p></div>
+        <div class="stat" data-reveal style="--d: 90ms"><p class="stat-num" data-count="386" data-suffix="K+">386K+</p><p class="stat-label">Pursuing PI Course</p></div>
+        <div class="stat" data-reveal style="--d: 180ms"><p class="stat-num">190.3K+</p><p class="stat-label">Completed PI Courses</p></div>
+        <div class="stat" data-reveal style="--d: 0ms"><p class="stat-num" data-count="7" data-suffix="K+">7K+</p><p class="stat-label">RCI Professionals Registered</p></div>
+        <div class="stat" data-reveal style="--d: 90ms"><p class="stat-num">378.3K+</p><p class="stat-label">Total Students Screened</p></div>
+        <div class="stat" data-reveal style="--d: 180ms"><p class="stat-num" data-count="1" data-suffix="M+">1M+</p><p class="stat-label">Intervention Plans In Use</p></div>
+        <div class="stat" data-reveal style="--d: 0ms"><p class="stat-num" data-count="6" data-suffix="">6</p><p class="stat-label">Child Development Centres</p></div>
+        <div class="stat" data-reveal style="--d: 90ms"><p class="stat-num" data-count="1" data-suffix="K+">1K+</p><p class="stat-label">Parents Reached</p></div>
+        <div class="stat" data-reveal style="--d: 180ms"><p class="stat-num">IRR NGO 2</p><p class="stat-label">Rating for Robust Governance</p></div>
+      </div>
+    </section>
+
+    
+    <!-- ============ UPCOMING WORKSHOPS & WEBINARS ============ -->
+    <section class="workshops container" id="workshops" aria-labelledby="workshops-title">
+      <div class="ws-layout">
+        <div class="ws-intro" data-reveal>
+          <h2 class="display display--orange" id="workshops-title">Upcoming Workshops &amp; Webinars</h2>
+          <p class="lead">Learn. Connect. Grow Together.</p>
+        </div>
+        <div class="ws-photo" data-reveal>
+          <img src="assets/img/about-story-2.webp" alt="A speaker addressing teachers and principals at a conference" width="936" height="696" loading="lazy" decoding="async" />
+        </div>
+        <!-- SESSIONS: how to update
+             Doubt Clearing Session: data-time (24 h, India time), data-minutes (length), data-days (0 = Sunday ... 6 = Saturday),
+             data-off (holidays with no session, for example "2027-01-26,2027-08-15"), data-join (meeting link).
+             Its "Join Now" button is disabled; with a meeting link added, it turns on while the session is live.
+             Webinars: copy the webinar list item, with its own photo (ws-pic), its own data-start and data-end (India time, +05:30),
+             plus data-register (sign-up link) and, afterwards, data-recording (video link). With no webinar planned, the Doubt
+             Clearing Session comes first and the latest past webinar second. The order and the labels
+             "Next webinar", "Coming up" and "Past webinar" follow the clock. While a webinar has no sign-up link, its button leads to the contact details. -->
+        <ul class="ws-list" data-ws-list data-reveal style="--d: 90ms">
+          <li class="ws-row ws-item is-feature" data-start="2027-01-19T15:00+05:30" data-end="2027-01-19T16:00+05:30" data-register="" data-recording="">
+            <div class="ws-pic"><img src="assets/img/about-story-3.webp" alt="Visitors looking at learning materials on a classroom table" width="936" height="696" loading="lazy" decoding="async" /></div>
+            <p class="ws-tile"><b>19</b> <span>Jan 2027</span></p>
+            <div class="ws-main">
+              <h3 class="ws-name">The Power of Everyday Practice</h3>
+              <p class="ws-by">Parent Workshop with Dr. Anshu Kumari</p>
+            </div>
+          </li>
+          <li class="ws-row ws-session" data-sessions data-time="16:00" data-minutes="60" data-days="1,2,3,4,5" data-off="" data-join="">
+            <p class="ws-tile"><b>4:00</b> <span>PM</span></p>
+            <div class="ws-main">
+              <p class="ws-kind" data-ws-status hidden></p>
+              <h3 class="ws-name">Doubt Clearing Session</h3>
+              <p class="ws-when">Monday to Friday, India time</p>
+              <p class="ws-by">Connect with experts, discuss real-life challenges and explore practical solutions to support children.</p>
+            </div>
+            <button class="btn ws-act" type="button" data-ws-join disabled>Join Now</button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ FROM THE FIELD ============ -->
+    <section class="field container" aria-labelledby="field-title">
+      <div class="carousel-head" data-reveal>
+        <h2 class="display display--orange" id="field-title">From the Field</h2>
+        <div class="carousel-controls">
+          <button class="arrow arrow--prev" type="button" aria-label="Previous" data-carousel-prev="field-track">
+            <img src="assets/img/arrow-left.png" alt="" width="22" height="32" />
+          </button>
+          <button class="arrow arrow--next" type="button" aria-label="Next" data-carousel-next="field-track">
+            <img src="assets/img/arrow-right.png" alt="" width="22" height="32" />
           </button>
         </div>
       </div>
-    </section>
 
-    <!-- Section 2: Impact -->
-    <section class="imp ir-impact" id="impact">
-      <img class="ir-photo" src="assets/images/about.png" alt="Educators working with children in a classroom">
-      <div class="ir-inner">
-        <div class="ir-top">
-          <div class="ir-intro">
-            <p class="ir-eyebrow">IMPACT IN NUMBERS</p>
-            <span class="ir-asof">As of March 2026</span>
-            <h2 class="ir-sub">Building educator capacity, strengthening intervention, and supporting early identification.</h2>
-          </div>
-          
-        </div>
-
-        <div class="ir-hero">
-          <p class="imp-num ir-big">1M+</p>
-          <p class="ir-hero-label"><span class="ir-rule" aria-hidden="true"></span>Intervention plans in use</p>
-        </div>
-
-        <div class="ir-grid">
-          <div class="ir-stats">
-          <div class="ir-card"><p class="imp-num ir-num">116.3K+</p><p class="ir-cap">Completed PI courses</p></div>
-          <div class="ir-card"><p class="imp-num ir-num">286K+</p><p class="ir-cap">Pursuing PI course</p></div>
-          <div class="ir-card"><p class="imp-num ir-num">103.3K+</p><p class="ir-cap">Students screened for NDD</p></div>
-          <div class="ir-card"><p class="imp-num ir-num">XXK+</p><p class="ir-cap">Parents Reached</p></div>
-          <div class="ir-card"><p class="imp-num ir-num">XXK+</p><p class="ir-cap">KVS Teachers Oriented</p></div>
-          <div class="ir-card"><p class="imp-num ir-num">6</p><p class="ir-cap">Child development centres</p></div>
-          </div>
-          <div class="ir-card ir-card-accent">
-            <div>
-              <p class="ir-rating">IRR NGO 2</p>
-              <p class="ir-cap">Rating for robust governance</p>
-            </div>
-            <span class="ir-badge-disc"><img src="assets/images/irr-badge.webp" alt="" aria-hidden="true"></span>
-          </div>
-        </div>
-
-        <div class="imp-foot">
-          <a href="about-our-impact.html" class="btn btn-orange btn-lg">Read more</a>
-        </div>
+      <div class="carousel carousel--quotes" id="field-track" data-reveal style="--d: 120ms">
+        <figure class="quote-card">
+          <blockquote>Project Inclusion helped me change my pedagogy to give equal opportunity to learn to all students. I have learnt adaptive teaching methods and feel more equipped to teach diverse students.</blockquote>
+          <figcaption>
+            <span class="quote-name">Chaya Devi</span>
+            <span class="quote-role">Teacher, Karnataka</span>
+          </figcaption>
+          <img class="quote-photo" src="assets/img/chaya-devi.png" alt="Chaya Devi" loading="lazy" />
+        </figure>
+        <figure class="quote-card">
+          <blockquote>Project Inclusion improves children’s behavior, inclination to learn, and holistic development. I want more people to be made aware of Project Inclusion. If possible, parents should also be trained in this subject.</blockquote>
+          <figcaption>
+            <span class="quote-name">Vijay Prakash Tiwari</span>
+            <span class="quote-role">Teacher, Tamil Nadu</span>
+          </figcaption>
+          <img class="quote-photo" src="assets/img/vijay-prakash-tiwari.png" alt="Vijay Prakash Tiwari" loading="lazy" />
+        </figure>
       </div>
     </section>
 
-    <!-- Section 3: Our Approach -->
-    <section class="s3" id="approach">
-      <div class="s3-head">
-        <p class="eyebrow">HOW WE WORK</p>
-        <span class="rule"></span>
-        <h2 class="s3-title">Our Approach</h2>
-        <p class="s3-intro">Inclusive education at scale requires coordinated action across classrooms, families, professional support systems and public institutions. Project Inclusion brings these stakeholders together through teacher capacity building, early identification, intervention support and institutional partnerships.</p>
 
-      </div>
-
-      <div class="s3-stage" role="group" aria-label="Stakeholders around the child">
-        <svg class="s3-lines" viewBox="0 0 160 100" aria-hidden="true">
-          <circle class="s3-orbit" cx="80" cy="50" r="22"/>
-          <circle class="s3-orbit" cx="80" cy="50" r="42"/>
-          <circle class="s3-dot" r="0.9">
-            <animateMotion dur="16s" repeatCount="indefinite" path="M80,8 A42,42 0 1,1 80.01,8"/>
-          </circle>
-          <circle class="s3-dot" r="0.7">
-            <animateMotion dur="10s" repeatCount="indefinite" path="M80,28 A22,22 0 1,0 80.01,28"/>
-          </circle>
-          <line class="s3-l s3-l-teachers" x1="80" y1="50" x2="80" y2="14"/>
-          <line class="s3-l s3-l-parents" x1="80" y1="50" x2="25.6" y2="40"/>
-          <line class="s3-l s3-l-state" x1="80" y1="50" x2="25.6" y2="80"/>
-          <line class="s3-l s3-l-prof" x1="80" y1="50" x2="134.4" y2="40"/>
-          <line class="s3-l s3-l-inst" x1="80" y1="50" x2="134.4" y2="80"/>
-        </svg>
-
-        <div class="s3-child">
-          <p class="s3-child-k">THE CHILD</p>
-          <p class="s3-child-s">at the centre</p>
+    
+    <!-- ============ ADVISORY COMMITTEE ============ -->
+    <section class="advisory container" id="advisory" aria-labelledby="advisory-title">
+      <div class="carousel-head" data-reveal>
+        <h2 class="display display--orange" id="advisory-title">Advisory Committee</h2>
+        <div class="carousel-controls">
+          <button class="arrow arrow--prev" type="button" aria-label="Previous" data-carousel-prev="advisory-track">
+            <img src="assets/img/arrow-left.png" alt="" width="22" height="32" />
+          </button>
+          <button class="arrow arrow--next" type="button" aria-label="Next" data-carousel-next="advisory-track">
+            <img src="assets/img/arrow-right.png" alt="" width="22" height="32" />
+          </button>
         </div>
-
-        <article class="s3-node s3-n-teachers s3-tint-mint"><span class="s3-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l4-4 4 4"/></svg></span>
-          <h3>Teachers</h3>
-          <p>Special educators</p>
-        </article>
-        <article class="s3-node s3-n-parents s3-tint-lav"><span class="s3-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span>
-          <h3>Parents</h3>
-          <p>and families</p>
-        </article>
-        <article class="s3-node s3-n-state s3-tint-blue"><span class="s3-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></svg></span>
-          <h3>State Govt.</h3>
-          <p>Education system</p>
-        </article>
-        <article class="s3-node s3-n-prof s3-tint-pink"><span class="s3-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>
-          <h3>Professionals</h3>
-          <p>Therapists, rehab</p>
-        </article>
-        <article class="s3-node s3-n-inst s3-tint-mint"><span class="s3-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span>
-          <h3>Institutions</h3>
-          <p>DEPwD, RCI, KVS</p>
-        </article>
       </div>
 
-      <div class="s3-foot">
-        <a href="programs-project-inclusion.html" class="btn btn-orange btn-lg">Read more</a>
-      </div>
-    </section>
-
-    <!-- Section 4: Advisory Committee -->
-    <section class="adv" id="advisory">
-      <div class="adv-head">
-        <p class="eyebrow">GUIDED BY EXPERTS</p>
-        <span class="rule"></span>
-        <h2 class="adv-title">Advisory Committee</h2>
-        <p class="adv-sub">The policy, research, rehabilitation and education experts who guide Project Inclusion.</p>
-      </div>
-
-      <div class="adv-grid">
-        <article class="adv-card adv-chair" tabindex="0">
-          <div class="adv-media adv-p1">
-            <img class="adv-face" src="https://i.pravatar.cc/480?img=5" alt="Dummy portrait" loading="lazy">
-            <div class="adv-bio"><p>Former Chairperson, Rehabilitation Council of India (RCI), and Former HoD, Inclusive Education, National Institute of Educational Planning and Administration (NIEPA). She advises government bodies, NGOs, and international agencies, including BRAC Bangladesh, UNICEF, USAID, and the World Bank.</p></div>
+      <div class="carousel carousel--members" id="advisory-track" data-reveal style="--d: 120ms">
+        <article class="member member--fill member--sudesh" tabindex="0">
+          <div class="member-photo"><img src="assets/img/advisory/sudesh-mukhopadhyay.webp" alt="Prof. Dr. Sudesh Mukhopadhyay" loading="lazy" /></div>
+          <div class="member-panel">
+            <div class="member-caption">
+            <h3 class="member-name">Prof. Dr. Sudesh Mukhopadhyay</h3>
+            <p class="member-role">Chairperson</p>
           </div>
-          <div class="adv-body">
-            <p class="adv-role">Chairperson</p>
-            <h3 class="adv-name">Prof. Dr. Sudesh Mukhopadhyay</h3>
-          </div>
+          <p class="member-bio">Former Chairperson, Rehabilitation Council of India (RCI), and Former HoD, Inclusive Education, National Institute of Educational Planning and Administration (NIEPA). She advises government bodies, NGOs, and international agencies, including BRAC Bangladesh, UNICEF, USAID, and the World Bank.</p>
+        </div>
         </article>
 
-        <article class="adv-card" tabindex="0">
-          <div class="adv-media adv-p2">
-            <img class="adv-face" src="https://i.pravatar.cc/480?img=11" alt="Dummy portrait" loading="lazy">
-            <div class="adv-bio"><p>A former civil servant across Central Government Ministries and Departments, including 20 years dedicated to Health and Disability. He is a life coach, conducting workshops on physical and mental well-being, and author of eight books on self-awareness, holistic living, and disability policy.</p></div>
+        <article class="member member--fill" tabindex="0">
+          <div class="member-photo"><img src="assets/img/advisory/kvs-rao.webp" alt="Sh. KVS Rao" loading="lazy" /></div>
+          <div class="member-panel">
+            <div class="member-caption">
+            <h3 class="member-name">Sh. KVS Rao</h3>
+            <p class="member-role">Member</p>
           </div>
-          <div class="adv-body">
-            <p class="adv-role">Member</p>
-            <h3 class="adv-name">Sh. KVS Rao</h3>
-          </div>
+          <p class="member-bio">A former civil servant across Central Government Ministries and Departments, including 20 years dedicated to Health and Disability. He is a life coach, conducting workshops on physical and mental well-being, and author of eight books on self-awareness, holistic living, and disability policy.</p>
+        </div>
         </article>
 
-        <article class="adv-card" tabindex="0">
-          <div class="adv-media adv-p3">
-            <img class="adv-face" src="https://i.pravatar.cc/480?img=27" alt="Dummy portrait" loading="lazy">
-            <div class="adv-bio"><p>With 15+ years of experience across NGOs, CSR initiatives, Ministry of Education, and UNICEF, Mr Raju is currently the Director of the Indian Sign Language Research and Training Centre (ISLRTC) Delhi.</p></div>
+        <article class="member member--fill" tabindex="0">
+          <div class="member-photo"><img src="assets/img/advisory/kumar-raju.webp" alt="Sh. Kumar Raju" loading="lazy" /></div>
+          <div class="member-panel">
+            <div class="member-caption">
+            <h3 class="member-name">Sh. Kumar Raju</h3>
+            <p class="member-role">Member</p>
           </div>
-          <div class="adv-body">
-            <p class="adv-role">Member</p>
-            <h3 class="adv-name">Sh. Kumar Raju</h3>
-          </div>
+          <p class="member-bio">With 15+ years of experience across NGOs, CSR initiatives, Ministry of Education, and UNICEF, Mr Raju is currently the Director of the Indian Sign Language Research and Training Centre (ISLRTC) Delhi.</p>
+        </div>
         </article>
 
-        <article class="adv-card" tabindex="0">
-          <div class="adv-media adv-p4">
-            <img class="adv-face" src="https://i.pravatar.cc/480?img=32" alt="Dummy portrait" loading="lazy">
-            <div class="adv-bio"><p>Former HoD Education at Lady Irwin College and associated with CARE, Save the Children, UNFPA, ILO, UGC, and NCERT. She has collaborated with University of Edinburgh and King's College London on education research, and authored 25+ books on child development and inclusive education.</p></div>
+        <article class="member member--fill" tabindex="0">
+          <div class="member-photo"><img src="assets/img/advisory/renu-malaviya.webp" alt="Prof. Dr. Renu Malaviya" loading="lazy" /></div>
+          <div class="member-panel">
+            <div class="member-caption">
+            <h3 class="member-name">Prof. Dr. Renu Malaviya</h3>
+            <p class="member-role">Member</p>
           </div>
-          <div class="adv-body">
-            <p class="adv-role">Member</p>
-            <h3 class="adv-name">Prof. Dr. Renu Malaviya</h3>
-          </div>
+          <p class="member-bio">Former HoD Education at Lady Irwin College and associated with CARE, Save the Children, UNFPA, ILO, UGC, and NCERT. She has collaborated with University of Edinburgh and King's College London on education research, and authored 25+ books on child development and inclusive education.</p>
+        </div>
         </article>
 
-        <article class="adv-card" tabindex="0">
-          <div class="adv-media adv-p5">
-            <img class="adv-face" src="https://i.pravatar.cc/480?img=41" alt="Dummy portrait" loading="lazy">
-            <div class="adv-bio"><p>A seasoned rehabilitation professional, RCI-registered Special Educator, specialist in Intellectual Disability. She currently serves as Faculty in Inclusive Education at FDRC Army Welfare Education Society.</p></div>
+        <article class="member member--fill" tabindex="0">
+          <div class="member-photo"><img src="assets/img/advisory/manisha-verma.webp" alt="Ms. Manisha Verma" loading="lazy" /></div>
+          <div class="member-panel">
+            <div class="member-caption">
+            <h3 class="member-name">Ms. Manisha Verma</h3>
+            <p class="member-role">Member</p>
           </div>
-          <div class="adv-body">
-            <p class="adv-role">Member</p>
-            <h3 class="adv-name">Ms. Manisha Verma</h3>
-          </div>
+          <p class="member-bio">A seasoned rehabilitation professional, RCI-registered Special Educator, specialist in Intellectual Disability. She currently serves as Faculty in Inclusive Education at FDRC Army Welfare Education Society.</p>
+        </div>
         </article>
 
-        <article class="adv-card" tabindex="0">
-          <div class="adv-media adv-p6">
-            <img class="adv-face" src="https://i.pravatar.cc/480?img=52" alt="Dummy portrait" loading="lazy">
-            <div class="adv-bio"><p>Director, Research and Assessment, Australian Council for Educational Research (ACER) India. Formerly, she was associated with the Department of Higher Education, CBSE, and Azim Premji Foundation. She has led the National Student Assessment (Bangladesh) and helped establish the Delhi Board of School Education (DBSE).</p></div>
+        <article class="member member--fill" tabindex="0">
+          <div class="member-photo"><img src="assets/img/advisory/priyanka-sharma.webp" alt="Dr. Priyanka Sharma" loading="lazy" /></div>
+          <div class="member-panel">
+            <div class="member-caption">
+            <h3 class="member-name">Dr. Priyanka Sharma</h3>
+            <p class="member-role">Member</p>
           </div>
-          <div class="adv-body">
-            <p class="adv-role">Member</p>
-            <h3 class="adv-name">Dr. Priyanka Sharma</h3>
-          </div>
+          <p class="member-bio">Director, Research and Assessment, Australian Council for Educational Research (ACER) India. Formerly, she was associated with the Department of Higher Education, CBSE, and Azim Premji Foundation. She has led the National Student Assessment (Bangladesh) and helped establish the Delhi Board of School Education (DBSE).</p>
+        </div>
         </article>
 
-        <article class="adv-card" tabindex="0">
-          <div class="adv-media adv-p7">
-            <img class="adv-face" src="https://i.pravatar.cc/480?img=36" alt="Dummy portrait" loading="lazy">
-            <div class="adv-bio"><p>Chief Human Resources Officer, Sri Aurobindo Society-Rupantar, and Chief Program Officer, Project Inclusion. Under her leadership, Project Inclusion has reached 32 states and UTs, orienting 3.5+ lakh educators. She has received the Dr. Yudhvir Singh Award and also serves on the Autism Committee of Andhra Pradesh.</p></div>
+        <article class="member member--fill" tabindex="0">
+          <div class="member-photo"><img src="assets/img/advisory/simmi-mahajan.webp" alt="Dr. Simmi Mahajan" loading="lazy" /></div>
+          <div class="member-panel">
+            <div class="member-caption">
+            <h3 class="member-name">Dr. Simmi Mahajan</h3>
+            <p class="member-role">Member Convener</p>
           </div>
-          <div class="adv-body">
-            <p class="adv-role">Member Convenor</p>
-            <h3 class="adv-name">Dr. Simmi Mahajan</h3>
-          </div>
+          <p class="member-bio">Chief Human Resources Officer, Sri Aurobindo Society-Rupantar, and Chief Program Officer, Project Inclusion. Under her leadership, Project Inclusion has reached 32 states and UTs, orienting 3.5+ lakh educators. She has received Dr. Yudhvir Singh Award and also serves on the Autism Committee of Andhra Pradesh.</p>
+        </div>
         </article>
       </div>
     </section>
 
-    <!-- From the Field (dummy testimonials: replace names, roles and quotes with approved content) -->
-    <section class="field" id="from-the-field">
-      <div class="field-top">
-        <div class="field-intro">
-          <p class="eyebrow">STORIES FROM THE FIELD</p>
-          <span class="rule"></span>
-          <h2 class="pb-title">From the Field</h2>
-        </div>
-        <div class="field-controls">
-          <span class="field-count" aria-live="polite"><b>01</b> / <span class="field-total">02</span></span>
-          <button class="field-btn" type="button" data-dir="-1" aria-label="Previous testimonial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
-          <button class="field-btn" type="button" data-dir="1" aria-label="Next testimonial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    
+<!-- ============ PARTNERS ============ -->
+    <section class="partners container" id="partners" aria-labelledby="partners-title">
+      <div class="partners-head" data-reveal>
+        <h2 class="display display--orange" id="partners-title">Meet Our Partners</h2>
+        <a class="btn btn--primary" href="https://rupantar.in/partner" target="_blank" rel="noopener noreferrer">Partner with us<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </div>
+
+      <div class="marquee" data-reveal>
+        <div class="marquee-track">
+          <!-- Row 1 (scrolls left). Each logo box mirrors the Figma crop. -->
+          <div class="marquee-group">
+            <div class="logo" style="width:180px;height:100px"><img alt="Partner logo" src="assets/img/partner-01.png" style="top:8.05%;height:83.9%" /></div>
+            <div class="logo" style="width:180px;height:100px"><img alt="Partner logo" src="assets/img/partner-02.png" style="top:31.39%;height:37.22%" /></div>
+            <div class="logo" style="width:180px;height:100px"><img alt="Partner logo" src="assets/img/partner-03.png" style="top:37.22%;height:25.56%" /></div>
+            <div class="logo" style="width:100px;height:100px"><img alt="Partner logo" src="assets/img/partner-04.png" style="top:0;height:100%;width:100%" /></div>
+            <div class="logo" style="width:180px;height:100px"><img alt="Partner logo" src="assets/img/partner-05.png" style="top:31.14%;height:37.72%" /></div>
+            <div class="logo" style="width:180px;height:100px"><img alt="Partner logo" src="assets/img/partner-06.png" style="top:28.61%;height:42.77%" /></div>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <div class="logo" style="width:180px;height:100px"><img alt="" src="assets/img/partner-01.png" style="top:8.05%;height:83.9%" /></div>
+            <div class="logo" style="width:180px;height:100px"><img alt="" src="assets/img/partner-02.png" style="top:31.39%;height:37.22%" /></div>
+            <div class="logo" style="width:180px;height:100px"><img alt="" src="assets/img/partner-03.png" style="top:37.22%;height:25.56%" /></div>
+            <div class="logo" style="width:100px;height:100px"><img alt="" src="assets/img/partner-04.png" style="top:0;height:100%;width:100%" /></div>
+            <div class="logo" style="width:180px;height:100px"><img alt="" src="assets/img/partner-05.png" style="top:31.14%;height:37.72%" /></div>
+            <div class="logo" style="width:180px;height:100px"><img alt="" src="assets/img/partner-06.png" style="top:28.61%;height:42.77%" /></div>
+          </div>
         </div>
       </div>
 
-      <div class="field-viewport" tabindex="0" aria-label="Testimonials, use arrow keys to browse">
-        <div class="field-track">
-          <article class="field-card">
-            <span class="field-mark" aria-hidden="true">&ldquo;</span>
-            <p class="field-quote">Project Inclusion helped me change my pedagogy to give equal opportunity to learn to all students. I have learnt adaptive teaching methods and feel more equipped to teach diverse students.</p>
-            <div class="field-person">
-              <img class="field-avatar" src="assets/images/field-chaya-devi.png" alt="Chaya Devi" loading="lazy">
-              <div>
-                <p class="field-name">Chaya Devi</p>
-                <p class="field-role">Teacher, Karnataka</p>
-              </div>
-            </div>
+      <div class="marquee" data-reveal style="--d: 120ms">
+        <div class="marquee-track">
+          <!-- Row 2 (scrolls right) -->
+          <div class="marquee-group">
+            <div class="logo" style="width:180px;height:100px"><img alt="Partner logo" src="assets/img/partner-07.png" style="top:40.93%;height:18.14%" /></div>
+            <div class="logo" style="width:180px;height:100px"><img alt="Partner logo" src="assets/img/partner-08.png" style="top:34.53%;height:30.94%" /></div>
+            <div class="logo" style="width:180px;height:100px"><img alt="Partner logo" src="assets/img/partner-09.png" style="top:19.39%;height:61.23%" /></div>
+            <div class="logo" style="width:100px;height:100px"><img alt="Partner logo" src="assets/img/partner-10.png" style="top:0;height:100%;left:4.34%;width:91.33%" /></div>
+            <div class="logo" style="width:180px;height:100px"><img alt="Partner logo" src="assets/img/partner-11.png" style="top:0;height:100%;left:0.62%;width:98.77%" /></div>
+            <div class="logo" style="width:180px;height:120px"><img alt="Partner logo" src="assets/img/partner-12.png" style="top:0;height:100%;left:20.4%;width:59.2%" /></div>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <div class="logo" style="width:180px;height:100px"><img alt="" src="assets/img/partner-07.png" style="top:40.93%;height:18.14%" /></div>
+            <div class="logo" style="width:180px;height:100px"><img alt="" src="assets/img/partner-08.png" style="top:34.53%;height:30.94%" /></div>
+            <div class="logo" style="width:180px;height:100px"><img alt="" src="assets/img/partner-09.png" style="top:19.39%;height:61.23%" /></div>
+            <div class="logo" style="width:100px;height:100px"><img alt="" src="assets/img/partner-10.png" style="top:0;height:100%;left:4.34%;width:91.33%" /></div>
+            <div class="logo" style="width:180px;height:100px"><img alt="" src="assets/img/partner-11.png" style="top:0;height:100%;left:0.62%;width:98.77%" /></div>
+            <div class="logo" style="width:180px;height:120px"><img alt="" src="assets/img/partner-12.png" style="top:0;height:100%;left:20.4%;width:59.2%" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ============ LATEST ============ -->
+    <section class="latest" id="blogs" aria-labelledby="latest-title">
+      <div class="latest-inner container">
+        <h2 class="display display--orange" id="latest-title" data-reveal>Latest Blogs</h2>
+
+        <div class="news-grid">
+          <article class="news-card" data-reveal>
+            <a class="news-media" href="https://rupantar.in/blogs-content/83/3" target="_blank" rel="noopener" aria-label="Project Based Learning Is More Than a Classroom Activity">
+              <img src="assets/img/blog-1.png" alt="" loading="lazy" />
+            </a>
+            <div class="news-meta"><span>Blog</span><time datetime="2026-10-21">Oct 21, 2026</time></div>
+            <h3 class="news-title">Project Based Learning Is More Than a Classroom Activity: How to Build Real Competencies in Students</h3>
+            <p class="news-text">Project-Based Learning: Build Real Student Competencies</p>
+            <a class="btn btn--primary btn--sm" href="https://rupantar.in/blogs-content/83/3" target="_blank" rel="noopener">Read More</a>
           </article>
 
-          <article class="field-card">
-            <span class="field-mark" aria-hidden="true">&ldquo;</span>
-            <p class="field-quote">Project Inclusion improves children’s behavior, inclination to learn, and holistic development. I want more people to be made aware of Project Inclusion. If possible, parents should also be trained in this subject.</p>
-            <div class="field-person">
-              <img class="field-avatar" src="assets/images/field-vijay-prakash.png" alt="Vijay Prakash Tiwari" loading="lazy">
-              <div>
-                <p class="field-name">Vijay Prakash Tiwari</p>
-                <p class="field-role">Teacher, Tamil Nadu</p>
-              </div>
-            </div>
+          <article class="news-card" data-reveal>
+            <a class="news-media" href="https://rupantar.in/blogs-content/82/3" target="_blank" rel="noopener" aria-label="Devansh Pandurang Choudhari: A Story Written in Small Steps">
+              <img src="assets/img/blog-2.png" alt="" loading="lazy" />
+            </a>
+            <div class="news-meta"><span>Blog</span><time datetime="2026-03-16">Mar 16, 2026</time></div>
+            <h3 class="news-title">Devansh Pandurang Choudhari: A Story Written in Small Steps</h3>
+            <p class="news-text">With Teachers support , the classroom became a safer space for Devansh.</p>
+            <a class="btn btn--primary btn--sm" href="https://rupantar.in/blogs-content/82/3" target="_blank" rel="noopener">Read More</a>
           </article>
-</div>
-      </div>
 
-      <div class="field-dots" aria-label="Choose testimonial">
-        <button type="button" class="is-active" aria-label="Testimonial 1"></button>
-        <button type="button" aria-label="Testimonial 2"></button>
-      </div>
-      <div class="field-progress" aria-hidden="true"><span></span></div>
-    </section>
-
-    <!-- Meet Our Partners -->
-    <section class="partners" id="partners">
-      <div class="pb-head">
-        <div>
-          <p class="eyebrow">BUILT WITH PARTNERS</p>
-          <span class="rule"></span>
-          <h2 class="pb-title">Meet Our Partners</h2>
+          <article class="news-card" data-reveal>
+            <a class="news-media" href="https://rupantar.in/blogs-content/81/3" target="_blank" rel="noopener" aria-label="Ahmed Shaikh: A Small Smile, A Big Change">
+              <img src="assets/img/blog-3.png" alt="" loading="lazy" />
+            </a>
+            <div class="news-meta"><span>Blog</span><time datetime="2026-02-10">Feb 10, 2026</time></div>
+            <h3 class="news-title">Ahmed Shaikh: A Small Smile, A Big Change</h3>
+            <p class="news-text">With the right guidance and an inclusive approach, Ahmed’s quiet strengths found space to grow and be recognised.</p>
+            <a class="btn btn--primary btn--sm" href="https://rupantar.in/blogs-content/81/3" target="_blank" rel="noopener">Read More</a>
+          </article>
         </div>
-        <a href="#contact" class="pill-cta">Join the mission</a>
-      </div>
-
-      <div class="pm reveal" role="region" aria-label="Partners">
-        <div class="pm-row">
-        <div class="pm-set"><span class="pm-chip"><img src="assets/images/partners-0.png" alt="Partner logo"></span><span class="pm-chip"><img src="assets/images/partners-1.png" alt="Partner logo"></span><span class="pm-chip"><img src="assets/images/partners-2.png" alt="Partner logo"></span><span class="pm-chip"><img src="assets/images/partners-3.png" alt="Partner logo"></span><span class="pm-chip"><img src="assets/images/partners-4.png" alt="Partner logo"></span><span class="pm-chip"><img src="assets/images/partners-5.png" alt="Partner logo"></span></div>
-        <div class="pm-set" aria-hidden="true"><span class="pm-chip"><img src="assets/images/partners-0.png" alt="Partner logo"></span><span class="pm-chip"><img src="assets/images/partners-1.png" alt="Partner logo"></span><span class="pm-chip"><img src="assets/images/partners-2.png" alt="Partner logo"></span><span class="pm-chip"><img src="assets/images/partners-3.png" alt="Partner logo"></span><span class="pm-chip"><img src="assets/images/partners-4.png" alt="Partner logo"></span><span class="pm-chip"><img src="assets/images/partners-5.png" alt="Partner logo"></span></div>
-        </div>
-        <div class="pm-row rev">
-        <div class="pm-set"><span class="pm-chip"><img src="assets/images/partners-6.png" alt="Partner logo"></span><span class="pm-chip"><img src="assets/images/partners-7.png" alt="Partner logo"></span><span class="pm-chip"><img src="assets/images/partners-8.png" alt="Partner logo"></span><span class="pm-chip"><img src="assets/images/partners-9.png" alt="Partner logo"></span><span class="pm-chip"><img src="assets/images/partners-10.png" alt="Partner logo"></span><span class="pm-chip"><img src="assets/images/partners-11.png" alt="Partner logo"></span></div>
-        <div class="pm-set" aria-hidden="true"><span class="pm-chip"><img src="assets/images/partners-6.png" alt="Partner logo"></span><span class="pm-chip"><img src="assets/images/partners-7.png" alt="Partner logo"></span><span class="pm-chip"><img src="assets/images/partners-8.png" alt="Partner logo"></span><span class="pm-chip"><img src="assets/images/partners-9.png" alt="Partner logo"></span><span class="pm-chip"><img src="assets/images/partners-10.png" alt="Partner logo"></span><span class="pm-chip"><img src="assets/images/partners-11.png" alt="Partner logo"></span></div>
-        </div>
-            </div>
-    </section>
-
-    <!-- Latest at Project Inclusion -->
-    <section class="latest" id="latest">
-      <div class="pb-head">
-        <div>
-          <p class="eyebrow">LATEST UPDATES</p>
-          <span class="rule"></span>
-          <h2 class="pb-title">Latest Blogs</h2>
-        </div>
-      </div>
-
-      <div class="latest-grid">
-        <article class="post">
-          <div class="post-media">
-            <img src="assets/images/blog-slide0.png" alt="Project-based learning in a classroom" loading="lazy">
-            <span class="post-tag">Blog</span>
-          </div>
-          <div class="post-body">
-            <p class="post-date">Oct 21, 2026</p>
-            <h3 class="post-title">Project Based Learning Is More Than a Classroom Activity: How to Build Real Competencies in Students</h3>
-            <p class="post-excerpt">Project-Based Learning: Build Real Student Competencies</p>
-            <a href="https://rupantar.in/blogs-content/83/3" class="post-more" target="_blank" rel="noopener noreferrer">Read more</a>
-          </div>
-        </article>
-
-        <article class="post">
-          <div class="post-media">
-            <img src="assets/images/blog-slide1.png" alt="Devansh in a supportive classroom with his teacher" loading="lazy">
-            <span class="post-tag">Blog</span>
-          </div>
-          <div class="post-body">
-            <p class="post-date">Mar 16, 2026</p>
-            <h3 class="post-title">Devansh Pandurang Choudhari: A Story Written in Small Steps</h3>
-            <p class="post-excerpt">With Teachers support , the classroom became a safer space for Devansh.</p>
-            <a href="https://rupantar.in/blogs-content/82/3" class="post-more" target="_blank" rel="noopener noreferrer">Read more</a>
-          </div>
-        </article>
-
-        <article class="post">
-          <div class="post-media">
-            <img src="assets/images/blog-slide2.png" alt="Ahmed Shaikh, a Project Inclusion learner" loading="lazy">
-            <span class="post-tag">Blog</span>
-          </div>
-          <div class="post-body">
-            <p class="post-date">Feb 10, 2026</p>
-            <h3 class="post-title">Ahmed Shaikh: A Small Smile, A Big Change</h3>
-            <p class="post-excerpt">With the right guidance and an inclusive approach, Ahmed’s quiet strengths found space to grow and…</p>
-            <a href="https://rupantar.in/blogs-content/81/3" class="post-more" target="_blank" rel="noopener noreferrer">Read more</a>
-          </div>
-        </article>
       </div>
     </section>
-
   </main>
 
-  <footer class="footer" id="contact">
-    <div class="footer-cards">
-      <div class="f-card f-brand">
-        <div class="f-brand-top">
-          <img src="assets/images/logo.png" alt="">
-          <p>PROJECT INCLUSION</p>
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-inner container">
+
+
+      <nav class="footer-quick" aria-label="Footer">
+        <div class="footer-col">
+          <h3 class="footer-heading">Explore</h3>
+          <ul class="quick-list">
+            <li><a href="#top" aria-current="page">Home</a></li>
+            <li><a href="about-us.html">About Us</a></li>
+            <li><a href="children-families.html">Children &amp; Families</a></li>
+            <li><a href="schools-organisations.html">Schools &amp; Organisations</a></li>
+            <li><a href="professional-development.html">Professional Development</a></li>
+            <li><a href="resources.html">Resources</a></li>
+          </ul>
         </div>
-        <p class="f-desc">We focus on sensitizing and empowering teachers towards inclusive education to reduce dependence on special education resources.</p>
-        <div class="socials">
-          <a href="https://www.facebook.com/SASProjectInclusion" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><img src="assets/icons/social-fb.svg" alt=""></a>
-          <a href="https://x.com/SAS_ProjectInc" aria-label="X (Twitter)" target="_blank" rel="noopener noreferrer"><img src="assets/icons/social-tw.svg" alt=""></a>
-          <a href="https://www.instagram.com/sas_projectinclusion/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><img src="assets/icons/social-li.svg" alt=""></a>
-          <a href="https://www.youtube.com/@SASProjectInclusion" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><img src="assets/icons/social-yt.svg" alt=""></a>
+        <div class="footer-col">
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="quick-list">
+            <li><a href="pi-digital.html">PI Digital App</a></li>
+            <li><a href="mothers-grace.html">Mother&rsquo;s Grace Centre</a></li>
+            <li><a href="#workshops">Training and Event Calendar</a></li>
+            <li><a href="#workshops">Doubt Clearing Session</a></li>
+            <li><a href="#impact">Impact and Annual Reports</a></li>
+            <li><a href="https://rupantar.in/partner" target="_blank" rel="noopener noreferrer">Connect for CSR<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="footer-office">
+        <h3 class="footer-heading">Delhi Head Office</h3>
+        <ul class="office-list">
+          <li>
+            <span class="office-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.4" /></svg>
+            </span>
+            <span>Sri Aurobindo Society, Delhi Branch, New Delhi, India</span>
+          </li>
+          <li>
+            <span class="office-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 6.5 8.5 6.5 8.5-6.5" /></svg>
+            </span>
+            <span>support.pi@aurosociety.org</span>
+          </li>
+          <li>
+            <span class="office-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 4h3.2l1.6 4.2-2.1 1.4a11 11 0 0 0 6.7 6.7l1.4-2.1L20 15.8V19a1.5 1.5 0 0 1-1.6 1.5C10.7 20 4 13.3 3.5 5.6A1.5 1.5 0 0 1 5 4Z" /></svg>
+            </span>
+            <span>+91 9266338010</span>
+          </li>
+        </ul>
+
+        <div class="footer-socials" aria-label="Social media">
+          <a class="footer-social" href="https://www.facebook.com/SASProjectInclusion" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.6V4.3c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.5H7.6V14h2.7v8h3.2Z" /></svg></a>
+          <a class="footer-social" href="https://www.instagram.com/sas_projectinclusion/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.2a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6Zm0 2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Zm5.2-3.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z" /></svg></a>
+          <a class="footer-social" href="https://www.linkedin.com/company/rupantar/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 3A2 2 0 1 1 4.500 7a2 2 0 0 1 0-4ZM3 9h3v12H3V9Zm6 0h2.900v1.700c.5-.9 1.700-2 3.600-2 3.300 0 4 2.100 4 5V21h-3v-6.200c0-1.500 0-3.200-2-3.200s-2.500 1.500-2.500 3.100V21H9V9Z"/></svg></a>
+          <a class="footer-social" href="https://www.youtube.com/@SASProjectInclusion" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.9C18.2 4.9 12 4.9 12 4.9s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.9c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.9A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15.1V8.9l5.2 3.1L10 15.1Z" /></svg></a>
         </div>
       </div>
 
-      <div class="f-card f-links">
-        <p class="f-card-title">Useful Resources</p>
-        <div class="f-link-cols">
-          <div class="f-col">
-            <p class="f-col-title">Explore</p>
-            <a href="#main">Home</a>
-            <a href="#section-1">About Us</a>
-            <a href="#approach">Our Program</a>
-            <a href="#latest">Resources</a>
-            <a href="#contact">Contact us</a>
-          </div>
-          <div class="f-col">
-            <p class="f-col-title">Legal</p>
-            <a href="legal.html#privacy">Privacy Policy</a>
-            <a href="legal.html#cookie">Cookie Policy</a>
-            <a href="legal.html#terms">Terms &amp; Conditions</a>
-            <a href="legal.html#hipaa">HIPAA Policy</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="f-card f-contact">
-        <p class="f-card-title">Delhi Head Office</p>
-        <div class="contact-list">
-          <div class="contact-row"><img src="assets/icons/footer-map-pin.svg" alt=""><span>Sri Aurobindo Society, Delhi Branch, New Delhi, India</span></div>
-          <div class="contact-row"><img src="assets/icons/footer-mail.svg" alt=""><span>support.pi@aurosociety.org</span></div>
-          <div class="contact-row"><img src="assets/icons/footer-phone.svg" alt=""><span>+91 9266338010</span></div>
+      <div class="footer-map">
+        <a class="footer-map-link" href="https://www.google.com/maps?ll=28.537163,77.196777&amp;z=17&amp;t=m&amp;hl=en&amp;gl=IN&amp;mapclient=embed&amp;cid=15545545190120454966" target="_blank" rel="noopener noreferrer" aria-label="Open Sri Aurobindo Society on Google Maps (opens in a new tab)">
+          <img src="assets/img/map.png" alt="Map of Sri Aurobindo Society, Adchini, New Delhi" loading="lazy" />
+          <span class="map-chip" aria-hidden="true">
+            Maps
+            <svg viewBox="0 0 16 16" width="14" height="14"><path d="M9 2h5v5M14 2 7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </span>
+        </a>
+        <div class="footer-org">
+          <img class="footer-sas" src="assets/img/sas-logo.png" alt="Sri Aurobindo Society" />
+          <address><span class="addr-l1">Sri Aurobindo Society, Shaheed Jeet Singh Marg,</span> Adchini, New Delhi, Delhi 110016</address>
+          <p class="footer-web"><a href="https://aurosociety.org" target="_blank" rel="noopener noreferrer">aurosociety.org</a><span class="footer-web-sep" aria-hidden="true">|</span><a href="https://rupantar.in/" target="_blank" rel="noopener noreferrer">rupantar.in</a></p>
         </div>
       </div>
     </div>
 
-    <div class="footer-bottom">
-      <p>© 2026 Project Inclusion. All rights reserved.</p>
-      <p>An initiative empowered by <strong>Sri Aurobindo Society</strong></p>
+    <div class="footer-bottom container">
+      <hr class="footer-rule" />
+      <div class="footer-meta">
+        <p class="footer-copy">Copyright © 2025 Rupantar. All rights reserved.</p>
+        <nav class="footer-legal" aria-label="Legal"><a class="footer-legal-link" href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy<span class="visually-hidden"> (opens in a new tab)</span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></a><span class="footer-legal-sep" aria-hidden="true">|</span><a class="footer-legal-link" href="terms-of-use.html" target="_blank" rel="noopener">Terms of Use<span class="visually-hidden"> (opens in a new tab)</span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></a></nav>
+      </div>
+      <p class="footer-licence">All content, including photographs and visuals, are original or used with proper licensing, and may not be reused or reproduced without prior written permission.</p>
     </div>
   </footer>
 
-  <button class="a11y-btn" aria-label="Accessibility options"><img src="assets/icons/accessibility.svg" alt=""></button>
-  <button class="to-top" id="toTop" aria-label="Back to top"><img src="assets/icons/arrow-up.svg" alt=""></button>
-
-  <div class="mobile-menu" id="mobileMenu">
-    <nav>
-      <a href="#section-1">About Us</a>
-      <a href="#impact">Impact</a>
-      <a href="#partners">Our Partners</a>
-      <a href="#contact">Contact Us</a>
-    </nav>
-    <div class="mobile-foot">
-      <a href="https://piapp.projectinclusion.in/auth" class="btn btn-orange" target="_blank" rel="noopener noreferrer">Log in</a>
-      <div class="contact-row"><img src="assets/icons/phone.svg" alt=""><span>+91 9266338010</span></div>
-      <div class="contact-row"><img src="assets/icons/footer-mail.svg" alt=""><span>support.pi@aurosociety.org</span></div>
+  <!-- Video pop-up player (filled by assets/js/main.js) -->
+  <div class="video-modal" hidden>
+    <div class="video-modal__backdrop" data-close-video></div>
+    <div class="video-modal__dialog" role="dialog" aria-modal="true" aria-label="Project Inclusion video">
+      <button class="video-modal__close" type="button" aria-label="Close video" data-close-video>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+      </button>
+      <div class="video-modal__frame"></div>
     </div>
   </div>
 
-  <script src="js/main.js"></script>
-  <script src="js/testimonials.js" defer></script>
-  <script>
-  (function () {
-    var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links > a[href^="#"]'));
-    var pairs = links.map(function (a) { return { a: a, s: document.getElementById(a.getAttribute('href').slice(1)) }; }).filter(function (p) { return p.s; });
-    var ticking = false;
-    function update() {
-      ticking = false;
-      var mid = window.innerHeight * 0.4;
-      var current = null;
-      pairs.forEach(function (p) {
-        var r = p.s.getBoundingClientRect();
-        if (r.top <= mid && r.bottom > mid) current = p.a;
-      });
-      links.forEach(function (l) { l.classList.toggle('active', l === current); });
-    }
-    window.addEventListener('scroll', function () {
-      if (!ticking) { ticking = true; requestAnimationFrame(update); }
-    }, { passive: true });
-    window.addEventListener('resize', update);
-    update();
-  })();
-  </script>
-  <script>
-  (function () {
-    var header = document.querySelector('.header');
-    if (!header) return;
-    var lastY = window.scrollY;
-    var ticking = false;
-    function update() {
-      ticking = false;
-      var y = window.scrollY;
-      var menuOpen = document.querySelector('.mobile-menu.open');
-      if (menuOpen || y <= 120) { header.classList.remove('is-hidden'); }
-      else if (y > lastY + 4) { header.classList.add('is-hidden'); }
-      else if (y < lastY - 4) { header.classList.remove('is-hidden'); }
-      if (Math.abs(y - lastY) > 4) lastY = y;
-    }
-    window.addEventListener('scroll', update, { passive: true });
-    update();
-  })();
-  </script>
+  <script src="assets/js/main.js?v=10" defer></script>
+  <script src="assets/js/programmes.js?v=3" defer></script>
+  <script src="assets/js/support.js?v=3" defer></script>
+  <script src="assets/js/workshops.js?v=13" defer></script>
+
+  <script src="assets/js/a11y-panel2.js?v=6" defer></script>
+  <script src="assets/js/a11y-drawer.js?v=9" defer></script>
+  <script src="assets/js/header.js?v=8" defer></script>
+  <script src="assets/js/header-extras.js?v=2" defer></script>
 </body>
 </html>

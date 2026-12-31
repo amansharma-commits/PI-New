@@ -1,0 +1,264 @@
+/* ==========================================================================
+   Header demo page: A/B/C switcher plus the styles for headers B and C.
+   Header A is the current "Search-forward" header and needs no extra styles.
+   Used only by header-demo.html.
+   ========================================================================== */
+
+/* ---------- Switcher (fixed at the bottom of the window) ---------- */
+.demo-switch {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 24px);
+  transform: translateX(-50%);
+  font-family: var(--font);
+}
+.demo-pills {
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: #0e1a3d;
+  box-shadow: 0 14px 34px -10px rgba(10, 20, 50, 0.55);
+}
+.demo-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 16px 0 6px;
+  border-radius: 999px;
+  color: #dfe5f5;
+  font: 700 14px/1 var(--font);
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.demo-pill b {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 14px;
+}
+.demo-pill:hover { background: rgba(255, 255, 255, 0.1); }
+.demo-pill:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.demo-pill[aria-pressed="true"] { background: #fff; color: #1b2b5b; }
+.demo-pill[aria-pressed="true"] b { background: #ff8400; color: #141a1f; }
+.demo-note {
+  max-width: 640px;
+  margin: 0;
+  padding: 9px 16px;
+  border-radius: 12px;
+  background: rgba(14, 26, 61, 0.92);
+  color: #fff;
+  font: 600 13px/1.45 var(--font);
+  text-align: center;
+}
+.demo-note kbd {
+  display: inline-block;
+  min-width: 18px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.18);
+  font: 700 12px/1.3 var(--font);
+}
+@media (max-width: 640px) {
+  .demo-switch { bottom: 12px; }
+  .demo-pill { padding: 0 6px; }
+  .demo-pill span { display: none; }
+  .demo-note { font-size: 12px; }
+  .demo-hint { display: none; }
+}
+
+/* Anchors must not hide under the taller pinned bars */
+html:has([data-hdr="b"]) { scroll-padding-top: 124px; }
+html:has([data-hdr="c"]) { scroll-padding-top: 92px; }
+@media (max-width: 1280px) { html:has([data-hdr]) { scroll-padding-top: 28px; } }
+
+/* ==========================================================================
+   Header B: Utility-first
+   A thin navy strip holds the settings, then one white row holds logos, menu,
+   search icon and Log in. The strip slides away on scroll; the white row stays.
+   ========================================================================== */
+[data-hdr="b"] .hdr-top { background: var(--hdr-navy); border-bottom: 0; }
+[data-hdr="b"] .hdr-top-inner { min-height: 48px; padding-block: 0; }
+.hdrb-initiative { margin: 0; color: #fff; font: 600 13px/1 var(--font); letter-spacing: 0.01em; }
+[data-hdr="b"] .hdr-tools { gap: 8px; }
+
+.hdrb-main { background: var(--white); border-bottom: 1px solid var(--hdr-line); }
+.hdrb-main-inner {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  max-width: var(--max);
+  min-height: 112px;
+  margin-inline: auto;
+  padding: 16px var(--hdr-gap);
+}
+[data-hdr="b"] .hdr-nav { flex: 1 1 auto; margin-left: 16px; }
+[data-hdr="b"] .hdr-list { gap: 4px; }
+[data-hdr="b"] .hdr-link { height: 44px; border-radius: 0; color: var(--hdr-navy); }
+[data-hdr="b"] .hdr-link:hover { background: none; color: var(--hdr-accent); }
+[data-hdr="b"] .hdr-link:focus-visible { outline-color: var(--hdr-navy); }
+[data-hdr="b"] .hdr-item.is-current > .hdr-link {
+  background: none;
+  color: var(--hdr-accent);
+  box-shadow: inset 0 -3px 0 var(--hdr-accent);
+}
+.hdrb-actions { display: flex; align-items: center; gap: 14px; margin-left: auto; flex-shrink: 0; }
+.hdrb-panel-tools { display: none; }
+[data-hdr="b"] .hdr-login { height: 46px; padding: 0 26px; border-radius: 12px; font-size: 15px; }
+
+/* Desktop menu: centred between the logos and the actions, and every item as tall as the row,
+   so the orange underline sits on the row's bottom line instead of floating above it.
+   Side margins, link padding and text size all grow with the window (1281px up to about 1600px),
+   so the menu keeps similar breathing room at every desktop width. */
+@media (min-width: 1281px) {
+  html:has([data-hdr="b"]) { --hdr-gap: clamp(32px, calc(32px + (100vw - 1281px) * 0.2), 64px); }
+  .hdrb-main-inner { gap: 16px; }
+  [data-hdr="b"] .hdr-nav { display: flex; flex: 1 1 auto; align-self: stretch; justify-content: center; min-width: 0; margin: -16px 0; }
+  [data-hdr="b"] .hdr-list { gap: 0; align-self: stretch; align-items: stretch; }
+  [data-hdr="b"] .hdr-item { display: flex; }
+  [data-hdr="b"] .hdr-link {
+    height: auto;
+    padding: 0 clamp(11px, calc(11px + (100vw - 1281px) * 0.025), 20px);
+    font-size: clamp(14px, calc(14px + (100vw - 1281px) * 0.00625), 15px);
+    font-weight: 600;
+  }
+  /* The current page has an underline just under its label (not on the row edge); hover only changes the colour */
+  [data-hdr="b"] .hdr-item.is-current > .hdr-link { box-shadow: none; text-decoration: underline; text-decoration-color: var(--hdr-accent); text-decoration-thickness: 3px; text-underline-offset: 9px; text-decoration-skip-ink: none; }
+}
+
+/* Search is an icon that opens a field to its left */
+[data-hdr="b"] .hdr-search { width: 46px; height: 46px; }
+[data-hdr="b"] .hdr-search-icon { display: none; }
+.hdrb-search-btn {
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--hdr-line);
+  border-radius: 12px;
+  background: #edf1f8;
+  transition: right 0.3s var(--ease-out), background-color 0.2s ease, border-color 0.2s ease;
+}
+.hdrb-search-btn img { width: 22px; height: 22px; }
+.hdrb-search-btn:hover { border-color: #9aa8bf; }
+.hdrb-search-btn:focus-visible { outline: 2px solid var(--hdr-navy); outline-offset: 2px; }
+[data-hdr="b"] .hdr-search input {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 46px;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: width 0.3s var(--ease-out), opacity 0.2s ease;
+}
+[data-hdr="b"] .hdr-search.is-open input {
+  width: 340px;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  background: var(--white);
+  box-shadow: 0 12px 30px -14px rgba(27, 43, 91, 0.45);
+}
+[data-hdr="b"] .hdr-search.is-open .hdrb-search-btn { right: 294px; background: transparent; border-color: transparent; }
+[data-hdr="b"] .hdr-results { left: auto; right: 0; width: 340px; }
+
+/* B on tablet and phone: strip hidden, search full width, the menu opens as a navy panel */
+@media (max-width: 1280px) {
+  [data-hdr="b"] .hdr-top { display: none; }
+  .hdrb-main-inner { flex-wrap: wrap; gap: 10px 12px; min-height: 0; padding-block: 10px; }
+  .hdrb-actions { display: contents; }
+  [data-hdr="b"] .hdr-search { order: 5; flex: 1 1 100%; width: auto; height: 46px; }
+  [data-hdr="b"] .hdr-search-icon { display: block; }
+  .hdrb-search-btn { display: none; }
+  [data-hdr="b"] .hdr-search input {
+    position: static;
+    width: 100%;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    background: #edf1f8;
+  }
+  [data-hdr="b"] .hdr-nav {
+    display: none;
+    order: 9;
+    flex: 1 1 100%;
+    margin: 0;
+    padding: 8px 8px 14px;
+    border-radius: 12px;
+    background: var(--hdr-navy);
+  }
+  [data-hdr="b"] .hdr-nav.is-open { display: block; }
+  [data-hdr="b"] .hdr-list { flex-direction: column; align-items: stretch; gap: 2px; }
+  [data-hdr="b"] .hdr-link { height: 48px; padding: 0 14px; border-radius: 8px; color: var(--white); font-size: 16px; }
+  [data-hdr="b"] .hdr-link:hover { background: rgba(255, 255, 255, 0.12); color: var(--white); }
+  [data-hdr="b"] .hdr-link:focus-visible { outline-color: var(--white); }
+  [data-hdr="b"] .hdr-item.is-current > .hdr-link { background: var(--hdr-accent); color: var(--hdr-ink); box-shadow: none; }
+  .hdrb-panel-tools { display: flex; flex-wrap: wrap; margin-top: 12px; padding: 16px 6px 0; border-top: 1px solid rgba(255, 255, 255, 0.2); }
+}
+
+/* ==========================================================================
+   Header C: Floating pill
+   Same two rows as A, but the menu is a navy pill on a soft grey band.
+   ========================================================================== */
+@media (min-width: 1281px) {
+  [data-hdr="c"] .hdr-top { border-bottom: 0; }
+  [data-hdr="c"] .hdr-navbar { background: #eef1f7; border-top: 1px solid var(--hdr-line); border-bottom: 1px solid var(--hdr-line); }
+  [data-hdr="c"] .hdr-navbar-inner { min-height: 76px; padding-block: 12px; }
+  [data-hdr="c"] .hdr-list { padding: 5px; border-radius: 999px; background: var(--hdr-navy); box-shadow: 0 14px 26px -16px rgba(27, 43, 91, 0.7); }
+  [data-hdr="c"] .hdr-link { height: 44px; border-radius: 999px; }
+  [data-hdr="c"] .hdr-item.is-current > .hdr-link { background: var(--hdr-accent); color: var(--hdr-ink); }
+  [data-hdr="c"] .hdr-chip { border-color: #c3cbdb; background: var(--white); color: var(--hdr-navy); }
+  [data-hdr="c"] .hdr-chip:hover { background: #e4e9f3; }
+  [data-hdr="c"] .hdr-chip[aria-pressed="true"] { border-color: var(--hdr-navy); background: var(--hdr-navy); color: var(--white); }
+  [data-hdr="c"] .hdr-chip:focus-visible { outline-color: var(--hdr-navy); }
+}
+@media (min-width: 1281px) and (max-width: 1400px) {
+  [data-hdr="c"] .hdr-link { padding: 0 9px; }
+}
+
+/* ---------- High contrast ---------- */
+html.hc [data-hdr="b"] .hdr-top { background: #000; }
+html.hc [data-hdr="b"] .hdr-link:hover,
+html.hc [data-hdr="b"] .hdr-item.is-current > .hdr-link { color: #000; }
+html.hc [data-hdr="b"] .hdr-item.is-current > .hdr-link { text-decoration-color: #000; }
+@media (max-width: 1280px) {
+  html.hc [data-hdr="b"] .hdr-nav { background: #000; }
+  html.hc [data-hdr="b"] .hdr-link:hover,
+  html.hc [data-hdr="b"] .hdr-item.is-current > .hdr-link { color: #fff; background: #333; box-shadow: none; }
+}
+html.hc [data-hdr="c"] .hdr-navbar { background: #fff; }
+@media (min-width: 1281px) {
+  html.hc [data-hdr="c"] .hdr-list { background: #000; }
+  html.hc [data-hdr="c"] .hdr-chip { border-color: #000; color: #000; }
+}
+
+/* Variant A: Log in sits at the right end of the navy bar, after the text size buttons and the accessibility icon */
+@media (min-width: 1281px) {
+  .site-header[data-hdr="a"] .hdr-login--top { display: none; }
+  .site-header[data-hdr="a"] .hdr-login--bar { display: inline-flex; flex-shrink: 0; margin-left: auto; }
+  html.hc .site-header[data-hdr="a"] .hdr-login--bar { background: #fff; color: #000; }
+}
+
+/* Header B: the thin top strip is 48px tall. The script measures it, this is the fallback if it has not run yet */
+.site-header[data-hdr="b"] { --hdr-top-h: 48px; }
+
+/* Tablet and phone, demo headers A and C: the search row is hidden, so the header is one compact row like the live pages */
+@media (max-width: 1280px) {
+  .site-header[data-hdr="a"] .hdr-search,
+  .site-header[data-hdr="c"] .hdr-search { display: none; }
+}

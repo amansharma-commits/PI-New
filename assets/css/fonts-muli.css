@@ -1,0 +1,9 @@
+/* Muli, self-hosted (SIL Open Font License, see assets/fonts/muli/OFL.txt).
+   The site uses this family only; weights 800 and 900 render as Bold. */
+@font-face { font-family: "Muli"; font-style: normal; font-weight: 200; font-display: swap; src: url("../fonts/muli/Muli-ExtraLight.ttf") format("truetype"); }
+@font-face { font-family: "Muli"; font-style: normal; font-weight: 300; font-display: swap; src: url("../fonts/muli/Muli-Light.ttf") format("truetype"); }
+@font-face { font-family: "Muli"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/muli/Muli-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Muli"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/muli/Muli-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Muli"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/muli/Muli-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Muli"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/muli/Muli-Italic.ttf") format("truetype"); }
+@font-face { font-family: "Muli"; font-style: italic; font-weight: 700; font-display: swap; src: url("../fonts/muli/Muli-BoldItalic.ttf") format("truetype"); }

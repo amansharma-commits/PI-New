@@ -1,0 +1,2023 @@
+/* ==========================================================================
+   Project Inclusion — web
+   Pixel values follow the Figma frame (1440px desktop).
+   ========================================================================== */
+
+/* ---------- Tokens ---------- */
+:root {
+  --orange: #ff8400;
+  --orange-soft: #ff9d3a;
+  --orange-tint: #fff7ed;
+  --ink: #000;
+  --ink-soft: #111;
+  --panel: #f1f2f2;
+  --footer: #4f4f4f;
+  --muted: #a7a9ac;
+  --dot: #808080;
+  --white: #fff;
+
+  --font: "Muli", sans-serif;
+
+  /* Figma: 100px side padding at 1440px, fluid below that */
+  --gutter: clamp(20px, 6.95vw, 100px);
+  --max: 1680px; /* 1440 + 240: side margins at wide screens reduced by 120px each */
+
+  --radius-xl: 72px;
+  --radius-lg: 48px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur: 0.6s;
+
+  --header-h: 120px;
+  --navy: #1b2b5b;
+
+  /* Spacing scale: one gap between sections, one gap from a heading to its content */
+  --section-y: clamp(64px, 7vw, 112px);
+  --head-gap: clamp(28px, 3.2vw, 48px);
+
+  /* Type scale: one size for every section title, one for body copy, one for sub-titles */
+  --title-size: clamp(36px, 3.75vw, 54px);
+  --subtitle-size: 20px;
+  --body-size: 16px;
+  --body-lh: 1.4;
+}
+/* Phones: a fixed 20px left/right margin on every page */
+@media (max-width: 640px) {
+  :root { --gutter: 20px; }
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px; /* keeps a section title clear of the header when it slides back in */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+ul { list-style: none; margin: 0; padding: 0; }
+p, h1, h2, h3, figure, blockquote { margin: 0; }
+
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  background: var(--orange);
+  color: #000;
+  padding: 10px 16px;
+  border-radius: 12px;
+  transition: top 0.3s var(--ease-out);
+}
+.skip-link:focus { top: 16px; }
+
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Reading-progress bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 100%;
+  background: var(--orange);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 60;
+  pointer-events: none;
+}
+
+/* ---------- Typography ---------- */
+.display {
+  font-size: var(--title-size);
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+.display--orange { color: var(--orange); }
+.display--center { text-align: center; }
+
+.lead,
+.approach-text,
+.mission-text,
+.news-text,
+.quote-card blockquote {
+  font-size: var(--body-size);
+  line-height: 1.4;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8.1px 36.8px 8.8px;
+  border: 1px solid var(--orange);
+  border-radius: 20px;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 22.4px;
+  font-weight: 400;
+  white-space: nowrap;
+  color: var(--ink);
+  background: var(--orange);
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out),
+    background-color 0.35s var(--ease-out),
+    color 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out);
+}
+
+/* soft sheen that sweeps across on hover */
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 0.8s var(--ease-out);
+}
+.btn:hover::after { transform: translateX(120%); }
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -12px rgba(255, 132, 0, 0.75);
+}
+.btn:active { transform: translateY(0) scale(0.97); transition-duration: 0.12s; }
+
+.btn--primary { background: var(--orange); }
+.btn--outline {
+  background: transparent;
+  color: var(--ink-soft);
+}
+.btn--outline:hover {
+  background: var(--orange);
+  color: var(--ink);
+}
+
+.btn--sm { padding: 6px 30px 7px; }
+
+/* Text link with arrow icon; turns orange on hover */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 16px;
+  line-height: 22.4px;
+  color: var(--ink-soft);
+  transition: color 0.35s var(--ease-out);
+}
+.text-link svg {
+  flex-shrink: 0;
+  transition: transform 0.45s var(--ease-out);
+}
+.text-link:hover,
+.text-link:focus-visible { color: var(--orange); }
+.text-link:hover svg,
+.text-link:focus-visible svg { transform: translateX(5px); }
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* ---------- Reveal on scroll ---------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 36px, 0);
+  transition:
+    opacity 0.9s var(--ease-out) var(--d, 0ms),
+    transform 0.9s var(--ease-out) var(--d, 0ms);
+  will-change: opacity, transform;
+}
+[data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Keyframes for load-in */
+@keyframes rise {
+  from { opacity: 0; transform: translate3d(0, 28px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes kenburns {
+  from { transform: scale(1.02) translate3d(0, 0, 0); }
+  to   { transform: scale(1.1) translate3d(-1%, -1%, 0); }
+}
+@keyframes ring {
+  0%   { transform: scale(1);   opacity: 0.55; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes marquee-reverse {
+  from { transform: translate3d(-50%, 0, 0); }
+  to   { transform: translate3d(0, 0, 0); }
+}
+@keyframes nudge {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(4px); }
+}
+
+/* ==========================================================================
+   TOP HEADER — Figma node 940:4461 (Brand/Navy #1B2B5B, Orange #FF8400)
+   ========================================================================== */
+.site-header {
+  /* Smart header: stays at the top, slides out of view while scrolling down and
+     slides back in as soon as the visitor scrolls up */
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--white);
+  transition: box-shadow 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+}
+.site-header.is-scrolled {
+  box-shadow: 0 10px 30px -18px rgba(27, 43, 91, 0.28);
+}
+.site-header.is-hidden {
+  transform: translateY(-100%);
+  box-shadow: none;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  /* Same width and side gutter as the page's .container, so the logo lines up with the banner edge */
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: 20px var(--gutter);
+}
+
+/* Logo lockup */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+/* Project Inclusion is the secondary mark: smaller, set off by a thin divider from the primary Rupantar logo */
+.brand {
+  position: relative;
+  padding-left: 16px;
+}
+/* Short vertical divider, centred on the logo (shorter than the logo's full height) */
+.brand::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1px;
+  height: 80px;
+  transform: translateY(-50%);
+  background: rgba(27, 43, 91, 0.18);
+}
+.brand img {
+  width: auto;
+  height: 96px;
+  border-radius: 0;
+  object-fit: contain;
+  border-radius: 20px;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-out);
+}
+.brand:hover img { transform: rotate(-4deg) scale(1.04); }
+/* Rupantar + Project Inclusion logos as one compact group, so the header spacing does not
+   push them apart */
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+/* Rupantar partner logo, beside the Project Inclusion lockup */
+.brand-partner {
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-left: 4px;
+}
+.brand-partner img {
+  width: auto;
+  height: 96px;
+  object-fit: contain;
+  transition: transform 0.5s var(--ease-out);
+}
+.brand-partner:hover img { transform: scale(1.05); }
+/* The "PROJECT INCLUSION" text beside the logo is hidden; the logo links home and keeps its aria-label */
+.brand-text {
+  display: none;
+  flex-direction: column;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--navy);
+  white-space: nowrap;
+}
+
+/* Navigation */
+.site-nav { display: flex; align-items: center; }
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  /* Bigger click area than the words: padding adds it, the negative margin cancels it so the
+     layout does not move (the 25px side padding exactly fills half of the 50px gap) */
+  padding: 12px 25px;
+  margin: -8px -25px;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--navy);
+  white-space: nowrap;
+  transition: color 0.3s var(--ease-out);
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.45s var(--ease-out);
+}
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link.is-active { color: var(--orange); }
+.nav-link:hover::after,
+.nav-link:focus-visible::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+.nav-link .chev {
+  width: 10px;
+  height: 10px;
+  transition: transform 0.45s var(--ease-out);
+}
+.nav-link:hover .chev { transform: translateY(2px) rotate(180deg); }
+
+/* Video pop-up player */
+.video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out);
+}
+.video-modal[hidden] { display: none; }
+.video-modal.is-open { opacity: 1; }
+.video-modal__backdrop { position: absolute; inset: 0; background: rgba(8, 10, 16, 0.82); backdrop-filter: blur(4px); }
+.video-modal__dialog {
+  position: relative;
+  width: min(980px, 100%);
+  transform: scale(0.94) translateY(12px);
+  transition: transform 0.4s var(--ease-out);
+}
+.video-modal.is-open .video-modal__dialog { transform: none; }
+.video-modal__frame {
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8);
+}
+.video-modal__frame iframe,
+.video-modal__frame video { width: 100%; height: 100%; border: 0; display: block; }
+
+/* Poster image shown in the pop-up until a video link is set */
+.video-modal__frame.is-image { aspect-ratio: auto; background: transparent; display: grid; place-items: center; }
+.video-modal__frame.is-image img {
+  display: block;
+  max-width: 100%;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+  border-radius: 20px;
+}
+.video-modal__close {
+  position: absolute;
+  top: -52px;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--white);
+  color: #111;
+  transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+}
+.video-modal__close:hover { background: var(--orange); color: var(--white); transform: rotate(90deg); }
+
+/* Header links: hover is bold orange; the active link also gets an underline */
+.nav-link::after { display: none; }
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link.is-active { font-weight: 700; }
+/* The section in view gets an orange underline; hover stays bold orange without one */
+/* Desktop only: a short underline the width of the word, close under it
+   (the link has 25px side padding and 12px bottom padding for a bigger click area) */
+@media (min-width: 1201px) {
+  .nav-link.is-active::after {
+    display: block;
+    left: 25px;
+    right: 25px;
+    bottom: 7px;
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+/* Log in CTA */
+.btn-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 43px;
+  padding: 10px 28px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 28px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), background-color 0.35s;
+}
+.btn-login:hover {
+  transform: translateY(-2px);
+  background: var(--orange-soft);
+  box-shadow: 0 12px 24px -12px rgba(255, 132, 0, 0.8);
+}
+.btn-login:active { transform: scale(0.97); }
+
+/* Mobile menu toggle (hidden on desktop) */
+.nav-toggle {
+  display: none;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 12px;
+}
+.nav-toggle span {
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--navy);
+  transition: transform 0.4s var(--ease-out), opacity 0.3s, top 0.4s var(--ease-out);
+}
+.nav-toggle span:nth-child(1) { top: 15px; }
+.nav-toggle span:nth-child(2) { top: 21px; }
+.nav-toggle span:nth-child(3) { top: 27px; }
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { top: 21px; transform: rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { top: 21px; transform: rotate(-45deg); }
+
+@media (max-width: 1200px) {
+  .nav-toggle { display: block; margin-left: -12px; } /* menu button sits right of "Log in", closer to it */
+  .btn-login { margin-left: auto; }                    /* "Log in" + menu button pushed to the right edge */
+  .header-inner { padding-block: 18px; }
+  .site-nav {
+    /* Hangs directly under the header whatever its height (a fixed offset left a strip of
+       page showing between the header and the open menu) */
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 24px clamp(20px, 5.56vw, 80px) 32px;
+    background: var(--white);
+    box-shadow: 0 30px 40px -30px rgba(27, 43, 91, 0.3);
+    transform: translateY(-12px);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      transform 0.45s var(--ease-out),
+      opacity 0.35s var(--ease-out),
+      visibility 0.45s;
+  }
+  .site-nav.is-open {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+  }
+  /* Each link is a full-width row (edge to edge of the menu panel), so the whole row is tappable */
+  .nav-list { flex-direction: column; align-items: stretch; gap: 0; }
+  .nav-link {
+    display: flex;
+    font-size: 18px;
+    margin: 0 calc(-1 * clamp(20px, 5.56vw, 80px));
+    padding: 14px clamp(20px, 5.56vw, 80px);
+  }
+  .nav-link:hover,
+  .nav-link:focus-visible,
+  .nav-link.is-active { background: var(--orange-tint); }
+}
+
+@media (max-width: 640px) {
+  .header-inner { gap: 12px; }
+  .brand img { height: 44px; border-radius: 0; }
+  .brand { padding-left: 16px; }
+  .brand::before { height: 46px; }
+  .brand-text { font-size: 14px; line-height: 20px; }
+  .brand-partner img { width: auto; height: 44px; }
+  .brand-partner { margin-left: 0; }
+  .btn-login { height: 38px; padding: 8px 20px; font-size: 14px; }
+}
+
+/* ==========================================================================
+   HERO
+   ========================================================================== */
+.hero { padding-top: 0; }
+
+.hero-card {
+  position: relative;
+  min-height: 650px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #2b2b2b;
+  color: var(--white);
+  display: flex;
+  align-items: flex-end;
+  isolation: isolate;
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+/* Scrim: a light overall darkening plus a stronger gradient behind the copy */
+.hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* Darkening only in the bottom-left corner, where the copy sits */
+  background:
+    radial-gradient(ellipse 75% 85% at 0% 100%, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 45%, rgba(0, 0, 0, 0) 80%),
+    linear-gradient(to right, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.25) 45%, rgba(0, 0, 0, 0) 75%);
+  pointer-events: none;
+}
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.hero-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(532.8px, calc(100% - 120px));
+  margin: 0 0 60px 60px;
+}
+
+/* Banner slides: layered transition.
+   - the incoming slide (.is-active) fades in ON TOP of the outgoing one,
+   - the outgoing slide (.is-leaving) stays fully opaque underneath, so the two never
+     show through each other (no muddy half-and-half double image),
+   - the new image settles in with a gentle zoom-out, the old copy lifts away and the
+     new copy rises in just after the image appears. */
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: flex-end;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.hero-slide.is-leaving {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+}
+.hero-slide.is-active {
+  z-index: 2;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+/* Reveal: from the first banner change on, the new banner wipes in from the right over the
+   old one (the very first banner on page load simply appears) */
+.hero-card.is-playing .hero-slide.is-active {
+  animation: heroWipe 1.15s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+.hero-slide .hero-media { z-index: -1; }
+/* Parallax: the old banner drifts left a little while it is covered */
+.hero-slide.is-leaving .hero-media {
+  animation: heroDrift 1.15s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+/* One animation name for both states so the zoom carries on smoothly while a slide leaves */
+.hero-slide.is-active .hero-media img,
+.hero-slide.is-leaving .hero-media img {
+  animation: heroSettle 7s var(--ease-out) both;
+}
+
+@keyframes heroWipe {
+  from { clip-path: inset(0 0 0 100%); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+@keyframes heroDrift {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-12%, 0, 0); }
+}
+@keyframes heroSettle {
+  from { transform: scale(1.14); }
+  to   { transform: scale(1); }
+}
+@keyframes copyOut {
+  from { opacity: 1; transform: none; }
+  to   { opacity: 0; transform: translate3d(0, -14px, 0); }
+}
+
+.hero-title {
+  font-size: clamp(38px, 3.75vw, 54px);
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--white);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.25);
+}
+
+.hero-text {
+  width: min(511px, 100%);
+  padding-bottom: 32px;
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--white);
+}
+
+.hero-btn { align-self: flex-start; }
+
+/* Copy rises in only when its banner becomes active */
+.hero-copy > * { opacity: 0; }
+.hero-slide.is-active .hero-copy > * {
+  animation: rise 0.9s var(--ease-out) both;
+  animation-delay: calc(var(--d, 0s) + 0.3s);
+}
+.hero-slide.is-leaving .hero-copy > * {
+  animation: copyOut 0.45s var(--ease-in-out) both;
+}
+
+.hero-dots {
+  position: absolute;
+  right: 70px;
+  bottom: -28px;
+  z-index: 5;
+  display: flex;
+  gap: 10px;
+  padding: 28px 30px 50px;
+  background: var(--white);
+  border-radius: 28px;
+  animation: rise 0.9s var(--ease-out) 0.7s both;
+}
+.dot {
+  width: 56px;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: var(--dot);
+  cursor: pointer;
+  transition: background-color 0.5s var(--ease-out), width 0.5s var(--ease-out), transform 0.3s var(--ease-out);
+}
+.dot:hover { transform: scaleY(1.25); }
+/* Bigger invisible tap area around each thin dot, for touch screens */
+.dot { position: relative; }
+.dot::after { content: ""; position: absolute; inset: -16px -5px; }
+.dot.is-active {
+  background: var(--orange);
+  width: 72px;
+}
+
+/* ==========================================================================
+   MISSION
+   ========================================================================== */
+.mission {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0;
+  padding-block: 80px;
+}
+
+.mission-copy {
+  width: min(676px, 100%);
+  flex: 0 1 676px;
+  min-width: 0;
+}
+.mission-copy .display { max-width: 668px; }
+
+.mission-text {
+  width: min(599px, 100%);
+  margin-top: 20px;
+  color: var(--ink);
+}
+
+.mission-copy .btn-row { margin-top: 28px; }
+
+.thumb {
+  position: relative;
+  width: min(564px, 100%);
+  height: 400px;
+  flex: 0 0 564px;
+  border-radius: 40px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #222;
+  cursor: pointer;
+  transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
+}
+.thumb:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 50px -28px rgba(0, 0, 0, 0.45);
+}
+.thumb-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* keep the name caption in the bottom-left corner of the video frame in view */
+  object-position: 8% 70%;
+  transition: transform 1.2s var(--ease-out);
+}
+.thumb:hover .thumb-img { transform: scale(1.06); }
+
+.thumb-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(74, 74, 74, 0.4);
+  transition: background-color 0.6s var(--ease-out);
+}
+.thumb:hover .thumb-scrim { background: rgba(74, 74, 74, 0.25); }
+
+.play-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  display: grid;
+  place-items: center;
+  border-radius: 36px;
+  border: 2px solid var(--orange);
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.15), 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: transform 0.5s var(--ease-out);
+}
+.play-btn::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 2px solid var(--orange);
+  animation: ring 2.2s var(--ease-out) infinite;
+  pointer-events: none;
+}
+.play-btn img { width: 28px; height: 28px; margin-left: 4px; }
+.thumb:hover .play-btn { transform: scale(1.12); }
+
+/* ==========================================================================
+   IMPACT
+   ========================================================================== */
+.impact {
+  padding-top: 80px;
+  padding-bottom: 48px;
+}
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 16px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 56px clamp(16px, 2vw, 40px);
+  padding-top: var(--head-gap);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 22px;
+  border-radius: 20px;
+  transition: transform 0.5s var(--ease-out);
+}
+.stat:hover { transform: translateY(-4px); }
+
+.stat-num {
+  font-size: clamp(28px, calc(3.3vw - 6px), 42px);
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.4s var(--ease-out);
+}
+.stat:hover .stat-num { color: var(--orange); }
+
+.stat-label {
+  font-size: 16px;
+  line-height: 22.4px;
+  color: var(--ink);
+  max-width: 150px;          /* labels wrap onto a second line */
+  min-height: 44.8px;        /* two lines reserved, so every row lines up */
+}
+
+/* ==========================================================================
+   APPROACH (grey band)
+   ========================================================================== */
+.approach {
+  background: var(--panel);
+  border-radius: var(--radius-xl);
+  padding-top: 80px;
+  padding-bottom: 48px;
+  margin-block: 0;
+}
+
+.approach-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  max-width: 1200px;
+  margin-inline: auto;
+  text-align: center;
+}
+.approach-text { color: var(--ink); max-width: 1160px; }
+
+/* ==========================================================================
+   APPROACH INFOGRAPHIC (Our Approach)
+   One image on every screen size: it scales with the section.
+   ========================================================================== */
+.ecosystem--image {
+  max-width: 760px;
+  margin: var(--head-gap) auto 0;
+}
+.ecosystem--image img { display: block; width: 100%; height: auto; }
+
+/* Phones: let the infographic run a little wider than the text column so its labels
+   stay as large as possible */
+@media (max-width: 600px) {
+  .ecosystem--image { max-width: none; margin-inline: -14px; }
+}
+
+/* ==========================================================================
+   QUOTE CARDS (shared by Approach & From the Field)
+   ========================================================================== */
+.quotes--static {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: var(--head-gap);
+}
+
+.quote-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 380px;
+  padding: 60px 48px;
+  border-radius: 36px;
+  background: var(--panel);
+  overflow: hidden;
+  transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
+  padding-right: 48px;
+}
+.quote-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 44px -30px rgba(0, 0, 0, 0.35);
+}
+
+.quote-card blockquote {
+  width: calc(100% - 202px - 28px);
+  max-width: 300px;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.quote-card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: calc(100% - 202px - 28px);
+  max-width: 300px;
+  margin-top: auto;
+}
+.quote-name {
+  font-size: var(--subtitle-size);
+  line-height: 1.4;
+  color: var(--orange);
+}
+.quote-role {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+/* photo sits to the right, 202×260 per Figma */
+.quote-photo {
+  position: absolute;
+  right: 48px;
+  bottom: 60px;
+  width: 202px;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 6px;
+  transition: transform 0.8s var(--ease-out);
+}
+.quote-card:hover .quote-photo { transform: scale(1.04); }
+
+/* ==========================================================================
+   CAROUSELS
+   ========================================================================== */
+.carousel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: var(--head-gap);
+}
+.carousel-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+/* Arrows are hidden when all cards fit (see syncCarouselControls in main.js) */
+.carousel-controls.is-hidden { display: none; }
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 24px;
+  transition: transform 0.35s var(--ease-out), background-color 0.35s, opacity 0.35s;
+}
+/* Colour follows state, not side: an arrow you can use is black, one that has nothing left
+   to scroll to is grey. So at the start the right arrow is black and the left is grey, and
+   once the last card is reached the left arrow turns black and the right one grey. */
+.arrow { background: #000; cursor: pointer; }
+.arrow img { width: 22px; height: 32px; }
+.arrow:hover:not(:disabled) { transform: scale(1.08); background: var(--orange); }
+.arrow:active:not(:disabled) { transform: scale(0.94); }
+.arrow:disabled { background: var(--muted); cursor: default; }
+
+.carousel {
+  display: flex;
+  gap: 34px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 12px 4px 24px;
+  margin: -12px -4px 0;
+}
+.carousel::-webkit-scrollbar { display: none; }
+
+.carousel > * { scroll-snap-align: start; flex: 0 0 auto; }
+
+/* --- Advisory members: photo card, orange panel expands on hover to show the bio --- */
+.carousel--members .member {
+  position: relative;
+  width: 389.33px;
+  height: 340px;
+  border-radius: 32px;
+  overflow: hidden;
+  background: var(--panel);
+  isolation: isolate;
+  transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
+}
+.carousel--members .member:hover,
+.carousel--members .member:focus-visible,
+.carousel--members .member.is-open {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 50px -30px rgba(0, 0, 0, 0.4);
+}
+
+/* Image slot: initials until real headshots are supplied */
+.member-photo {
+  position: absolute;
+  inset: 0 0 104px 0;        /* photo sits above the name bar, so the whole face shows */
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--orange-tint), #fde2c2);
+}
+.member-initials {
+  font-size: 72px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--orange);
+  transition: transform 0.6s var(--ease-out);
+}
+.member:hover .member-initials { transform: scale(1.06); }
+
+/* Photos rest in black & white and bloom to full colour on hover */
+/* Photos fit whole inside the card, centred on the peach background (as in Figma) */
+.member-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  transition: transform 0.8s var(--ease-out), filter 0.8s var(--ease-out);
+}
+.member:hover .member-photo img,
+.member:focus-visible .member-photo img,
+.member.is-open .member-photo img {
+  filter: grayscale(0%) contrast(1);
+  transform: scale(1.06);
+}
+/* Photos that fill the card width in the Figma frame: crop to fill, no side gaps */
+.member--fill .member-photo img {
+  /* Fill the card width and anchor to the top like the Figma frame, without
+     stretching the photo (so it stays undistorted at every screen size) */
+  object-fit: cover;
+  object-position: center top;
+}
+/* Sudesh: Figma shows this photo zoomed in (about 120% wide, shifted left and up).
+   Same box as Figma, but `cover` inside it so the photo is never stretched. */
+.member--sudesh .member-photo img {
+  left: -9.95%;
+  top: -15.73%;
+  width: 120.04%;
+  max-width: none; /* the global img rule would cap the width at 100% */
+  height: 143.15%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* Orange panel: collapsed it shows only name + role; on hover it grows to fill the card */
+.member-panel {
+  --panel-collapsed: 104px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--panel-collapsed);
+  padding: 20px 22px 22px;
+  border-radius: 0 0 32px 32px;
+  background: var(--orange);
+  color: var(--white);
+  overflow: hidden;
+  transition:
+    height 0.75s var(--ease-out),
+    border-radius 0.75s var(--ease-out),
+    box-shadow 0.75s var(--ease-out);
+}
+.member:hover .member-panel,
+.member:focus-visible .member-panel,
+.member.is-open .member-panel {
+  height: 100%; /* the full card height, so the panel covers the whole card */
+  border-radius: 0 0 32px 32px;
+  box-shadow: 0 -20px 40px -20px rgba(0, 0, 0, 0.15);
+}
+
+.member-caption { position: relative; }
+.member-name {
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 700;
+  color: var(--white);
+}
+.member-role {
+  margin-top: 2px;
+  font-size: 16px;
+  line-height: 22px;
+  color: #000;
+}
+
+/* Bio sits below the name and fades in as the panel opens */
+.member-bio {
+  margin-top: 16px;
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--white);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s var(--ease-out), transform 0.5s var(--ease-out);
+}
+.member:hover .member-bio,
+.member:focus-visible .member-bio,
+.member.is-open .member-bio {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.25s;
+}
+
+
+
+/* --- From the field quote carousel --- */
+.carousel--quotes {
+  padding-bottom: 20px;
+}
+.carousel--quotes .quote-card {
+  width: calc((100% - 28px) / 2);
+  min-width: 540px;
+  min-height: 380px;
+  scroll-snap-align: start;
+}
+.carousel--quotes { gap: 28px; }
+
+/* ==========================================================================
+   PARTNERS
+   ========================================================================== */
+.partners {
+  padding-block: 80px;
+}
+.partners-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 30px; /* + the logo row's 16px padding = 46px, the same heading gap as every other section */
+}
+
+.marquee {
+  /* Clipped to the content column, as in Figma (logos do not bleed into the margins) */
+  overflow: hidden;
+  padding: 16px 0;
+}
+.marquee + .marquee { margin-top: 70px; } /* Figma: ~100px between logo rows */
+
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+  will-change: transform;
+}
+.marquee--reverse .marquee-track {
+  animation-name: marquee-reverse;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  padding-right: 64px;
+  flex-shrink: 0;
+}
+
+.logo {
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: transform 0.5s var(--ease-out), filter 0.5s var(--ease-out);
+  filter: grayscale(0.15);
+}
+.logo img {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  object-fit: contain;
+  transition: transform 0.5s var(--ease-out);
+}
+.logo:hover { transform: scale(1.06); filter: none; }
+
+/* ==========================================================================
+   LATEST (grey band + news cards)
+   ========================================================================== */
+.latest {
+  background: var(--panel);
+  border-radius: 60px 60px 0 0;
+  padding-block: 0 100px;
+}
+.latest-inner { padding-top: 0; }
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+  margin-top: var(--head-gap);
+}
+
+.news-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 0 0 4px;
+  transition: transform 0.6s var(--ease-out);
+}
+.news-card:hover { transform: translateY(-6px); }
+
+.news-media {
+  display: block;
+  aspect-ratio: 400 / 232;
+  border-radius: 36px;
+  overflow: hidden;
+  background: #ddd;
+  transition: box-shadow 0.6s var(--ease-out);
+}
+.news-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-out);
+}
+.news-card:hover .news-media { box-shadow: 0 26px 40px -26px rgba(0, 0, 0, 0.45); }
+.news-card:hover .news-media img { transform: scale(1.07); }
+
+.news-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 22.4px;
+}
+.news-meta time { color: var(--ink); }
+
+.news-title {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 400;
+  color: var(--orange);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 84px;
+}
+
+/* Reserve three lines so every card's button lands on the same baseline */
+.news-text {
+  color: var(--ink);
+  min-height: calc(3 * var(--body-lh) * var(--body-size));
+}
+
+.news-card .btn { align-self: flex-start; margin-top: 8px; }
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.site-footer {
+  background: var(--footer);
+  color: var(--white);
+  border-radius: 60px 60px 0 0;
+  margin-top: 0;
+  position: relative;
+  z-index: 1;
+  padding-top: 70px;
+  padding-bottom: 16px;
+}
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 60px 60px;
+}
+
+.footer-links {
+  flex: 1 1 560px;
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  padding-bottom: 24px;
+  min-width: 0;
+}
+
+.footer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.footer-list li a {
+  position: relative;
+  font-size: 16px;
+  line-height: 22.4px;
+  color: var(--white);
+  white-space: nowrap;
+  transition: color 0.3s var(--ease-out), transform 0.4s var(--ease-out);
+  display: inline-block;
+}
+.footer-list li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s var(--ease-out);
+}
+.footer-list li a:hover { color: var(--orange); transform: translateX(4px); }
+.footer-list li a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+.footer-list-wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 24px;
+}
+.socials {
+  display: flex;
+  gap: 10px;
+  padding-top: 8px;
+}
+.social {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 18px;
+  background: var(--white);
+  transition: transform 0.4s var(--ease-out), background-color 0.3s var(--ease-out);
+}
+.social img { width: auto; height: auto; max-width: 100%; }
+.social:hover { transform: translateY(-4px) rotate(-6deg); background: var(--orange); }
+.social:hover img { filter: brightness(0) invert(1); }
+
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  flex: 0 0 568px;
+  max-width: 100%;
+}
+
+.map {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 568px;
+  height: 187px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #e5e3df;
+  box-shadow: 0 16px 30px -22px rgba(0, 0, 0, 0.6);
+}
+.map img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s var(--ease-out);
+}
+.map:hover img { transform: scale(1.04); }
+
+.map-label {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px 9px;
+  border-radius: 2px;
+  background: var(--white);
+  color: #1a73e8;
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1;
+  box-shadow: 0 1px 4px -1px rgba(0, 0, 0, 0.3);
+}
+.map-label img { width: 16px; height: 16px; }
+
+.sas-logo {
+  width: 320px;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  margin-top: 8px;
+  transition: transform 0.5s var(--ease-out), opacity 0.5s;
+}
+.sas-logo:hover { transform: scale(1.03); }
+
+.address {
+  font-style: normal;
+  font-size: 16px;
+  line-height: 22.4px;
+  text-align: center;
+}
+.site-link {
+  font-size: 16px;
+  color: var(--orange);
+  transition: color 0.3s, letter-spacing 0.4s var(--ease-out);
+}
+.site-link:hover { color: var(--orange-soft); letter-spacing: 0.02em; }
+
+.footer-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 36px;
+  padding-inline: clamp(20px, 5.76vw, 83px);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--white);
+}
+.footer-rule {
+  width: 100%;
+  height: 4px;
+  margin: 0 0 8px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--white);
+}
+.footer-bottom p { max-width: 100%; }
+
+/* ==========================================================================
+   LAYOUT SECTIONS: width + spacing
+   ========================================================================== */
+/* Section rhythm. Each section owns only its bottom gap, so every
+   section-to-section gap is exactly --section-y. Grey bands also own
+   their top padding so the band edge is breathing room, not content. */
+.hero,
+.mission,
+.impact,
+.advisory,
+.field,
+.partners {
+  padding-top: 0;
+  padding-bottom: var(--section-y);
+}
+.hero { padding-bottom: var(--section-y); }
+
+/* Carousel sections: the carousel's own 24px bottom padding (hover room)
+   is subtracted here so the visible gap below the cards still equals --section-y */
+.advisory,
+.field {
+  padding-bottom: calc(var(--section-y) - 24px);
+}
+
+.approach,
+.latest {
+  padding-top: var(--section-y);
+  padding-bottom: var(--section-y);
+}
+.latest-inner { padding-top: 0; }
+
+/* Tighter top space inside the Our Approach band */
+.approach { padding-top: 48px; padding-bottom: 100px; }
+
+/* Equal gaps between sections. Hidden padding inside a section is subtracted so what you SEE is exactly --section-y:
+   the field cards keep 20px of hover room, the advisory cards 24px, and the logo rows end 26px (16px padding + 10px) above their section edge. */
+.field { padding-bottom: calc(var(--section-y) - 20px); }
+.advisory { padding-bottom: calc(var(--section-y) - 24px); }
+.partners { padding-bottom: calc(var(--section-y) - 26px); }
+
+.site-footer { margin-top: 0; }
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1200px) {
+  /* Stacked layout: the copy block must size to its content. Its base `flex: 0 1 676px` would
+     otherwise become a 676px HEIGHT here (the main axis is vertical) and leave a huge gap. */
+  .mission { flex-direction: column; gap: clamp(32px, 5vw, 56px); }
+  .mission-copy { width: 100%; flex: none; }
+  .mission-copy .btn-row { margin-top: 28px; }
+  .mission-text { margin-top: 20px; }
+  .thumb { width: 100%; flex: none; height: auto; aspect-ratio: 2 / 1; }
+  .hero-card { min-height: 560px; }
+}
+
+@media (max-width: 960px) {
+  .stats { gap: 36px 24px; }
+  /* Tablet: two blog cards per row; the third sits centred under them (never hidden) */
+  .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .news-grid .news-card:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 15px);
+  }
+  .quotes--static { grid-template-columns: 1fr; }
+  .carousel--quotes .quote-card { min-width: 88%; }
+
+  .partners-head { flex-direction: column; align-items: flex-start; }
+  .footer-contact { flex-basis: auto; }
+  .footer-links { flex-direction: column; gap: 40px; }
+}
+
+/* Very narrow phones: keep the header inside the screen by making the partner logo smaller */
+@media (max-width: 360px) {
+  .brand-partner img { width: auto; height: 34px; }
+  .brand img { height: 36px; }
+  .header-inner { gap: 8px; }
+}
+@media (max-width: 340px) {
+  .brand img { height: 32px; }
+  .brand-partner img { width: auto; height: 34px; }
+  .brand-partner { margin-left: 0; }
+  .brand-text { font-size: 12px; line-height: 16px; }
+  .btn-login { padding: 8px 14px; }
+}
+
+/* Very narrow phones: two stat columns are too tight for "IRR NGO 2", so stack them */
+@media (max-width: 360px) {
+  .impact .stats { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  :root { --radius-xl: 40px; --radius-lg: 28px; }
+
+  /* Our Approach: the infographic is short on phones, so the panel needs far less space below it */
+  .approach { padding-bottom: 36px; }
+
+  .display { font-size: 34px; }
+
+  /* The banner dots sit on the card's bottom edge, so the copy is lifted clear of them */
+  .hero-card { min-height: 600px; }
+  .hero-copy { margin: 0 0 92px 28px; width: calc(100% - 56px); }
+  /* Scales with the screen so long banner headings always fit inside the banner */
+  .hero-title { font-size: clamp(24px, 7vw, 36px); line-height: 1.3; }
+  .hero-text { padding-bottom: 24px; }
+  .hero-dots { left: 50%; right: auto; translate: -50% 0; padding-inline: 22px; gap: 8px; }
+
+  .thumb { height: 300px; border-radius: 28px; }
+  .play-btn { width: 60px; height: 60px; margin: -30px 0 0 -30px; }
+
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 32px; }
+  .stat-num { font-size: clamp(24px, 7.5vw, 34px); }
+
+  /* Phones: a smaller photo at the TOP of the card, lined up with the left edge of the text */
+  .quote-card { min-height: 0; padding: 224px 28px 36px; }
+  .quote-card blockquote,
+  .quote-card figcaption { width: 100%; max-width: none; }
+  .quote-photo { left: 28px; right: auto; margin: 0; width: auto; height: 172px; top: 28px; bottom: auto; }
+
+  .carousel-head { flex-wrap: wrap; }
+  .carousel--members .member { width: 82vw; }
+  .carousel--quotes .quote-card { width: 84vw; min-width: 0; }
+
+  .news-grid { grid-template-columns: 1fr; }
+  .news-grid .news-card:last-child { grid-column: auto; justify-self: stretch; width: auto; }
+
+  .footer-list { gap: 14px; }
+  .footer-links { gap: 28px; }
+  .footer-list-wrap { gap: 18px; }
+  .footer-list li a { white-space: normal; }
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] { opacity: 1; transform: none; }
+  .marquee-track { animation: none; }
+}
+
+/* ==========================================================================
+   FOOTER v2 — brand + description, Delhi head office contact, map.
+   No links in the footer.
+   ========================================================================== */
+.site-footer {
+  --footer-bg: #4f4f4f;
+  --footer-muted: #ffffff;
+  --footer-accent: #ff8400;
+  background: var(--footer-bg);
+  color: var(--white);
+  border-radius: 60px 60px 0 0;
+  margin-top: 0;
+  padding-top: 72px;
+  padding-bottom: 28px;
+}
+.footer-inner {
+  display: grid;
+  /* Two columns on the landing pages (office, map); the Home page adds Quick Links in home.css */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 80px;
+  align-items: start;
+}
+.footer-map { max-width: 460px; justify-self: end; width: 100%; }
+.footer-logo { width: 84px; height: 84px; object-fit: contain; border-radius: 16px; background: var(--white); padding: 6px; }
+.footer-title { margin-top: 18px; font-size: 26px; line-height: 34px; font-weight: 400; color: var(--white); }
+.footer-about { margin-top: 14px; font-size: 14px; line-height: 1.6; color: var(--footer-muted); max-width: 400px; }
+
+.footer-heading { font-size: 26px; line-height: 34px; font-weight: 400; color: var(--white); }
+.office-list { margin-top: 22px; display: flex; flex-direction: column; gap: 20px; }
+.office-list li { display: flex; align-items: flex-start; gap: 14px; font-size: 14px; line-height: 24px; color: var(--footer-muted); }
+.office-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+}
+.office-icon svg { width: 22px; height: 22px; fill: none; stroke: var(--footer-accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.footer-socials { display: flex; gap: 12px; margin-top: 28px; }
+.footer-social {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--white);
+  color: #111;
+}
+.footer-social svg { width: 18px; height: 18px; fill: currentColor; }
+.footer-social {
+  cursor: pointer;
+  transition: background-color 0.35s var(--ease-out), color 0.35s var(--ease-out), transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+}
+.footer-social:hover {
+  background: var(--orange);
+  color: var(--white);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px -10px rgba(255, 132, 0, 0.8);
+}
+
+.footer-map { text-align: center; }
+.footer-org {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.footer-sas { width: 100%; max-width: 260px; height: auto; object-fit: contain; }
+.footer-org address {
+  font-style: normal;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--white);
+  text-wrap: pretty;       /* no lone word on the last line */
+  max-width: 100%;
+}
+/* Address: first line ends after "Marg," and the rest starts on a new line.
+   The line is kept whole only where the column is wide enough (about 1200px+). */
+@media (min-width: 641px) {
+  .addr-l1 { display: block; }
+}
+@media (min-width: 1200px) {
+  .addr-l1 { white-space: nowrap; }
+}
+.footer-web { font-size: 16px; line-height: 1.5; color: var(--orange); }
+.footer-web a { color: var(--orange); text-decoration: none; }
+/* Privacy Policy link: sits in the footer bottom row, opposite the copyright */
+.footer-legal { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; }
+.footer-legal-sep { color: rgba(255, 255, 255, 0.4); font-weight: 400; }
+.footer-legal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+.footer-legal-link svg { transition: transform 0.2s ease; }
+.footer-legal-link:hover { color: var(--orange); }
+.footer-legal-link:hover svg { transform: translate(2px, -2px); }
+.footer-legal-link[aria-current="page"] { color: rgba(255, 255, 255, 0.8); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.footer-web a:hover { text-decoration: underline; }
+.footer-web-sep { margin: 0 10px; color: var(--orange); opacity: 0.6; }
+/* The map is a link to Google Maps (opens in a new tab) */
+.footer-map-link {
+  position: relative;
+  display: block;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #e5e3df;
+  box-shadow: 0 16px 30px -22px rgba(0, 0, 0, 0.6);
+  transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out);
+}
+.footer-map-link img { display: block; width: 100%; height: 200px; object-fit: cover; transition: transform 1s var(--ease-out); }
+.footer-map-link:hover { transform: translateY(-3px); box-shadow: 0 22px 36px -22px rgba(0, 0, 0, 0.7); }
+.footer-map-link:hover img { transform: scale(1.05); }
+.footer-map-link:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+.map-chip {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 2px;
+  background: var(--white);
+  color: #1a73e8;
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1;
+  box-shadow: 0 1px 4px -1px rgba(0, 0, 0, 0.3);
+}
+
+.footer-bottom {
+  margin-top: 48px;
+  padding-inline: clamp(20px, 5.76vw, 83px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--white);
+}
+.footer-rule { width: 100%; height: 6px; margin: 0 0 16px; border: 0; border-radius: 6px; background: var(--white); }
+.footer-bottom p { margin: 0; }
+.footer-licence { font-size: 12px; }
+/* Desktop/tablet: copyright left, Privacy Policy right, licence line below */
+.footer-meta { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; }
+@media (min-width: 641px) {
+  .footer-bottom { align-items: flex-start; text-align: left; }
+}
+/* Phones: centred stack, link gets its own line with a roomy tap area */
+@media (max-width: 640px) {
+  /* Phones: legal links sit first, under the white rule and above the copyright */
+  .footer-bottom { padding-inline: var(--gutter); }
+  .footer-meta { display: contents; }
+  .footer-rule { order: -2; }
+  .footer-legal { order: -1; }
+  .footer-legal { flex-wrap: nowrap; gap: 4px; }
+  .footer-legal-link { padding: 8px 6px; margin: -2px 0; white-space: nowrap; }
+  .footer-licence { font-weight: 400; opacity: 0.85; }
+}
+
+@media (max-width: 960px) {
+  .footer-inner { grid-template-columns: 1fr; gap: 40px; }
+  .footer-title, .footer-heading { font-size: 22px; line-height: 30px; }
+}
+
+
+/* Advisory cards behave the same on every screen: photo on top, orange name bar, and the bio
+   opens over the card on hover (mouse), tap or keyboard focus (touch and keyboard: the cards
+   are focusable, so a tap opens the card and a tap elsewhere closes it). */
+.carousel--members .member { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+
+/* Small phones: the longest names wrap to two lines and the longest bios need more room in a
+   narrow card, so the card and its name bar are a little taller (every card stays the same). */
+@media (max-width: 440px) {
+  .carousel--members .member { height: 440px; }
+  .carousel--members .member .member-photo { inset: 0 0 120px 0; }
+  .carousel--members .member .member-panel { --panel-collapsed: 120px; }
+}
+/* ==========================================================================
+   PRIVACY POLICY PAGE
+   Same header, footer, colours and type as the home page.
+   ========================================================================== */
+.policy-hero { padding-top: 8px; }
+.policy-hero-card {
+  position: relative;
+  min-height: 340px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  background: #2b2b2b;
+  color: var(--white);
+  isolation: isolate;
+}
+.policy-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  z-index: -2;
+}
+.policy-hero-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.35) 60%, rgba(0, 0, 0, 0.15) 100%);
+}
+.policy-hero-copy { padding: clamp(28px, 4vw, 64px); }
+.policy-hero-copy h1 {
+  margin: 0;
+  font-size: var(--title-size);
+  line-height: 1.1;
+  font-weight: 700;
+}
+.policy-crumbs { display: flex; gap: 10px; margin: 0 0 18px; font-size: 18px; color: var(--ink-soft); }
+.policy-crumbs [aria-hidden] { color: var(--ink); }
+.policy-crumbs [aria-current] { color: var(--orange); font-weight: 700; }
+.policy-crumbs a { color: var(--ink); text-decoration: none; font-weight: 400; }
+.policy-crumbs a:hover { color: var(--orange); text-decoration: underline; }
+
+.policy-layout {
+  padding-top: var(--head-gap);
+  padding-bottom: var(--section-y);
+}
+
+.policy-body { font-size: 16px; line-height: 1.6; color: var(--ink-soft); }
+.policy-body p { margin: 0 0 16px; }
+.policy-intro {
+  padding: 28px 32px;
+  margin-bottom: 40px;
+  border-left: 4px solid var(--orange);
+  border-radius: 0 24px 24px 0;
+  background: var(--orange-tint);
+}
+.policy-intro p:last-child { margin-bottom: 0; }
+.policy-section {
+  padding-bottom: 32px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid #d4d5d6;
+  scroll-margin-top: 24px;
+}
+.policy-section:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.policy-section:last-child > :last-child { margin-bottom: 0; }
+/* Space between the last section and the footer */
+.policy-layout { padding-bottom: clamp(40px, 4.45vw, 64px); }
+.policy-section h2 {
+  /* Badge lines up with the FIRST line of the heading, even when it wraps */
+  --h2-size: clamp(20px, 2vw, 28px);
+  --badge-h: 36px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 0 0 16px;
+  font-size: var(--h2-size);
+  line-height: 1.25;
+  color: var(--ink);
+}
+.policy-section h2 .policy-num {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: 48px;
+  height: var(--badge-h);
+  margin-top: calc((var(--h2-size) * 1.25 - var(--badge-h)) / 2);
+  padding: 0 10px;
+  border-radius: 18px;
+  background: var(--orange);
+  color: var(--white);
+  font-size: 16px;
+}
+.policy-section h3 { margin: 28px 0 10px; font-size: 22px; color: var(--ink); }
+.policy-section ul { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; }
+.policy-section li { position: relative; padding-left: 26px; }
+.policy-section li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.62em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.policy-body a { color: var(--orange); font-weight: 700; }
+/* Terms of Use: lettered clauses with a hanging label, and the Grievance Officer card */
+.policy-clause { position: relative; padding-left: 34px; }
+.policy-clause-label { position: absolute; left: 0; top: 0; font-weight: 700; color: var(--ink); }
+.policy-clause + ul { margin-left: 34px; }
+.policy-contact {
+  margin: 20px 0 0;
+  padding: 22px 26px;
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  border-left: 5px solid var(--orange);
+}
+.policy-contact .policy-contact-name { margin: 0 0 12px; font-size: 18px; font-weight: 700; color: var(--ink); }
+.policy-contact dl { margin: 0; display: grid; gap: 8px; }
+.policy-contact dl div { display: grid; grid-template-columns: 90px 1fr; gap: 12px; }
+.policy-contact dt { font-weight: 700; color: var(--ink); }
+.policy-contact dd { margin: 0; }
+@media (max-width: 640px) {
+  .policy-clause { padding-left: 28px; }
+  .policy-clause + ul { margin-left: 0; }
+  .policy-contact { padding: 18px 18px; }
+  .policy-contact dl div { grid-template-columns: 1fr; gap: 0; }
+}
+
+@media (max-width: 960px) {
+}
+@media (max-width: 640px) {
+  .policy-hero-card { min-height: 240px; border-radius: 28px; }
+  .policy-hero-copy h1 { font-size: 26px; }
+  .policy-intro { padding: 22px 20px; }
+  .policy-body { font-size: 16px; }
+  .policy-crumbs { font-size: 16px; }
+  .policy-section { padding-bottom: 24px; }
+  .policy-section > :last-child { margin-bottom: 0; }
+  .policy-section h2 { --h2-size: 16px; --badge-h: 26px; gap: 10px; }
+  .policy-section h3 { font-size: 20px; }
+  .policy-section h2 .policy-num { min-width: 34px; padding: 0 8px; font-size: 13px; }
+}
+
+/* ---------- Section headings on Home, PI Digital and Mother's Grace: SemiBold, tighter lines, balanced line breaks ----------
+   46px in SemiBold carries the same weight on the page as the earlier 54px Regular. */
+main .display {
+  font-size: clamp(34px, 3.2vw, 46px);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+@media (max-width: 640px) { main .display { font-size: 29px; line-height: 1.22; } }
+
+/* Partner logos on phones: slightly smaller logos, closer together in both directions */
+@media (max-width: 640px) {
+  .marquee { padding: 8px 0; }
+  .marquee + .marquee { margin-top: 4px; }
+  .marquee-group { gap: 32px; padding-right: 32px; }
+  .logo { zoom: 0.8; }
+}

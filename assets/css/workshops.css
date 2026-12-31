@@ -1,0 +1,225 @@
+/* Upcoming Workshops & Webinars: heading on top, then a photo level with one compact schedule */
+.ws-layout { display: grid; grid-template-columns: minmax(0, 0.48fr) minmax(0, 1fr); column-gap: clamp(36px, 4vw, 64px); row-gap: var(--head-gap, 40px); }
+.ws-intro { grid-column: 1 / -1; }
+.ws-layout p, .ws-layout h3 { margin: 0; }
+.ws-intro .lead { margin-top: 12px; }
+/* The photo takes the height of the rows beside it; the picture is zoomed in on the speaker */
+.ws-photo { position: relative; overflow: hidden; min-height: 300px; max-height: 420px; border-radius: 28px; }
+.ws-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 48% 100%; transform: scale(1.75); transform-origin: 45% 97%; }
+.ws-list { margin: 0; padding: 0; list-style: none; }
+.ws-row { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; column-gap: 26px; align-items: start; padding: 30px 0; border-top: 1px solid #dcdfe4; }
+.ws-row:first-child, .ws-row[hidden] + .ws-row:nth-child(2) { padding-top: 0; border-top: 0; }
+.ws-row:last-child { padding-bottom: 0; }
+.ws-row[hidden], .ws-row [hidden] { display: none; }
+.ws-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 92px; border-radius: 20px; background: var(--orange-tint); color: var(--ink); font-size: 16px; line-height: 1.2; font-weight: 600; }
+.ws-tile b { font-size: 36px; line-height: 1; font-weight: 600; }
+.ws-session .ws-tile b { font-size: 28px; }
+.is-past .ws-tile { background: var(--panel); }
+.ws-kind { display: flex; align-items: center; gap: 9px; font-size: 14px; line-height: 1.4; font-weight: 600; color: #444; }
+.ws-kind.is-live { color: var(--ink); }
+.ws-kind.is-live::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--orange); animation: wsLive 1.8s ease-out infinite; }
+@keyframes wsLive { from { box-shadow: 0 0 0 0 rgba(255, 132, 0, 0.55); } to { box-shadow: 0 0 0 12px rgba(255, 132, 0, 0); } }
+.ws-layout .ws-name { margin-top: 3px; font-size: 24px; line-height: 1.25; font-weight: 600; color: var(--ink); }
+.ws-layout .ws-when { margin-top: 6px; font-size: 16px; line-height: 1.5; font-weight: 600; color: var(--ink); }
+.ws-layout .ws-by { margin-top: 3px; max-width: 54ch; font-size: 16px; line-height: 1.5; color: #444; }
+.ws-act { min-height: 46px; margin-top: 23px; border-radius: 23px; white-space: nowrap; }
+@media (min-width: 721px) { .ws-act { min-width: 236px; } }
+.ws-main summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; list-style: none; cursor: pointer; font-size: 16px; font-weight: 600; color: var(--ink); }
+.ws-main summary::-webkit-details-marker { display: none; }
+.ws-main summary::after { content: ""; width: 8px; height: 8px; margin: -5px 4px 0 2px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 0.25s ease; }
+.ws-main details[open] summary::after { margin-top: 5px; transform: rotate(225deg); }
+.ws-main summary:hover { text-decoration: underline; text-underline-offset: 5px; }
+.ws-main summary:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; border-radius: 6px; }
+.ws-main details { margin-bottom: -10px; }
+.ws-detail { max-width: 62ch; padding: 6px 0 14px; font-size: 16px; line-height: 1.5; color: #444; }
+.ws-detail .ws-line, .ws-detail b { font-weight: 600; color: var(--ink); }
+.ws-detail ul { margin: 8px 0 12px; padding-left: 20px; list-style: disc; }
+
+@media (max-width: 1320px) and (min-width: 1240.02px) {
+  .ws-row { grid-template-columns: 84px minmax(0, 1fr) auto; column-gap: 20px; }
+}
+@media (max-width: 1240px) {
+  .ws-layout { grid-template-columns: minmax(0, 1fr) 240px; column-gap: 32px; row-gap: 32px; }
+  .ws-intro { grid-column: 1; align-self: end; }
+  .ws-photo { min-height: 0; height: 160px; border-radius: 22px; }
+  .ws-list { grid-column: 1 / -1; }
+}
+@media (max-width: 720px) {
+  .ws-layout { grid-template-columns: minmax(0, 1fr); }
+  .ws-photo { display: none; }
+  .ws-row { grid-template-columns: 68px minmax(0, 1fr); column-gap: 16px; padding: 26px 0; }
+  .ws-tile { min-height: 72px; border-radius: 16px; font-size: 14px; }
+  .ws-tile b { font-size: 28px; }
+  .ws-session .ws-tile b { font-size: 22px; }
+  .ws-layout .ws-name { font-size: 21px; }
+  .ws-act { grid-column: 2; justify-self: start; margin-top: 14px; padding-inline: 22px; }
+}
+
+html.hc .ws-tile { background: #fff; color: #000; border: 2px solid #000; }
+html.hc .ws-row { border-color: #000; }
+html.hc .ws-layout .ws-by, html.hc .ws-kind, html.hc .ws-detail { color: #000; }
+html.a11y-dark .ws-tile { border: 2px solid #ffe600; }
+html.a11y-still .ws-main summary::after { transition: none; }
+html.a11y-still .ws-kind.is-live::before { animation: none; }
+@media (prefers-reduced-motion: reduce) { .ws-main summary::after { transition: none; } .ws-kind.is-live::before { animation: none; } }
+@media (max-width: 359px) { .ws-act { grid-column: 1 / -1; } }
+/* Desktop: roomier rows */
+@media (min-width: 1240.02px) {
+  .ws-row { padding: 36px 0; }
+  .ws-layout .ws-name { font-size: 26px; }
+  .ws-layout .ws-when { margin-top: 8px; }
+  .ws-layout .ws-by { margin-top: 5px; }
+}
+@media (min-width: 1240.02px) and (max-width: 1420px) { .ws-layout .ws-name { font-size: 23px; } .ws-act { min-width: 0; padding-inline: 24px; } }
+/* Minimal tiles: one soft shape, number and label set the same way in both */
+.ws-tile { gap: 6px; border-radius: 18px; font-size: 14px; font-weight: 400; }
+.ws-tile b, .ws-session .ws-tile b { font-size: 32px; letter-spacing: -0.01em; }
+@media (max-width: 720px) { .ws-tile { gap: 4px; border-radius: 16px; } .ws-tile b, .ws-session .ws-tile b { font-size: 24px; } }
+
+/* Only the regular session (no webinar listed): larger, centred beside a wider photo, button under the text */
+@media (min-width: 1240.02px) {
+  .is-solo { grid-template-columns: minmax(0, 0.88fr) minmax(0, 1fr); }
+  .is-solo .ws-photo { height: 380px; }
+  .is-solo .ws-photo img { transform: scale(1.8); transform-origin: 42% 96%; }
+  .is-solo .ws-list { align-self: center; }
+  .is-solo .ws-row { grid-template-columns: 132px minmax(0, 1fr); column-gap: 32px; padding: 0; }
+  .is-solo .ws-tile { min-height: 132px; border-radius: 24px; font-size: 18px; }
+  .is-solo .ws-session .ws-tile b { font-size: 44px; }
+  .is-solo .ws-kind { font-size: 16px; }
+  .is-solo.ws-layout .ws-name { margin-top: 6px; font-size: 34px; line-height: 1.2; }
+  .is-solo.ws-layout .ws-when { margin-top: 12px; }
+  .is-solo.ws-layout .ws-by { margin-top: 6px; }
+  .is-solo .ws-act { grid-column: 2; justify-self: start; min-width: 236px; margin-top: 26px; }
+}
+
+/* "Join Now" before the session starts: clearly off, still readable */
+.ws-act[hidden] { display: none; }
+.ws-act:disabled, .ws-act:disabled:hover { background: #e6e8ec; border-color: transparent; color: #5a6070; box-shadow: none; transform: none; cursor: not-allowed; }
+.ws-act:disabled::after { display: none; }
+html.hc .ws-act:disabled { background: #fff; color: #000; border: 2px dashed #000; }
+html.a11y-dark .ws-act:disabled { border: 2px dashed #ffe600 !important; }
+
+/* "What it covers" reads as a text link in the button orange; the arrow follows the text colour */
+.ws-main summary { color: var(--orange); }
+.ws-main summary::after { border-color: currentColor; }
+.ws-main summary:hover { color: var(--orange); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+
+/* Each session is a card: white, thin line, no shadow. The two cards share the height of the photo beside them. */
+.ws-layout:not(.is-solo) .ws-list { display: grid; gap: 16px; }
+.ws-layout:not(.is-solo) .ws-row { align-items: center; column-gap: 22px; padding: 24px; border: 1px solid #e3e4e4; border-radius: 28px; background: #fff; transition: border-color 0.25s ease; }
+.ws-layout:not(.is-solo) .ws-row[hidden] { display: none; }
+.ws-layout:not(.is-solo) .ws-tile { align-self: start; }
+.ws-layout:not(.is-solo) .ws-act { margin-top: 0; }
+@media (hover: hover) { .ws-layout:not(.is-solo) .ws-item:hover { border-color: var(--orange); } }
+@media (min-width: 1240.02px) { .ws-photo { max-height: none; } }
+@media (min-width: 721px) { .ws-layout:not(.is-solo) .ws-act { min-width: 184px; } }
+@media (max-width: 720px) {
+  .ws-layout:not(.is-solo) .ws-row { align-items: start; column-gap: 16px; padding: 18px; border-radius: 22px; }
+  .ws-layout:not(.is-solo) .ws-act { margin-top: 16px; }
+}
+@media (max-width: 420px) { .ws-layout:not(.is-solo) .ws-act { grid-column: 1 / -1; justify-self: stretch; } }
+html.hc .ws-layout:not(.is-solo) .ws-row { border: 2px solid #000; }
+html.a11y-dark .ws-layout:not(.is-solo) .ws-row { border: 2px solid #ffe600; background: #000; }
+html.a11y-still .ws-layout .ws-row { transition: none; }
+/* Cards: both buttons the same width, and titles that stay on one line where they can */
+@media (min-width: 721px) { .ws-layout:not(.is-solo) .ws-act { width: 188px; min-width: 0; padding-inline: 12px; } }
+@media (min-width: 1240.02px) { .ws-layout:not(.is-solo) { grid-template-columns: minmax(0, 0.44fr) minmax(0, 1fr); column-gap: clamp(28px, 2.6vw, 44px); } }
+@media (min-width: 1240.02px) and (max-width: 1420px) { .ws-layout:not(.is-solo) .ws-act { width: 168px; } }
+@media (max-width: 420px) { .ws-layout:not(.is-solo) .ws-name { font-size: 19px; } }
+
+/* ==========================================================================
+   The webinar as a large photo card, with the regular session beside it
+   ========================================================================== */
+.ws-layout:not(.is-solo) { grid-template-columns: minmax(0, 1fr); }
+.ws-layout:not(.is-solo) .ws-photo { display: none; }
+.ws-pic { display: none; }
+.is-feature .ws-pic { display: block; position: relative; overflow: hidden; border-radius: 20px; background: var(--panel); }
+.ws-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 88% 50%; transition: transform 0.7s var(--ease-out); }
+@media (hover: hover) { .is-feature:hover .ws-pic img { transform: scale(1.04); } }
+.ws-layout:not(.is-solo) .is-feature { grid-template-columns: minmax(0, 0.84fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: clamp(24px, 2.4vw, 36px); padding: 14px; }
+.is-feature .ws-pic { grid-column: 1; grid-row: 1 / -1; align-self: stretch; min-height: 320px; }
+/* The date sits on the photo, low enough to leave the faces clear */
+.ws-layout:not(.is-solo) .is-feature .ws-tile { position: relative; z-index: 1; grid-column: 1; grid-row: 1 / -1; place-self: end start; width: 92px; min-height: 92px; margin: 14px; }
+.is-feature .ws-main { grid-column: 2; grid-row: 2; padding-right: 16px; }
+.ws-layout:not(.is-solo) .is-feature .ws-act { grid-column: 2; grid-row: 3; justify-self: start; margin-top: 24px; }
+.ws-layout:not(.is-solo) .is-feature .ws-name { margin-top: 6px; font-size: clamp(24px, 2.1vw, 30px); line-height: 1.2; text-wrap: balance; }
+.ws-layout:not(.is-solo) .is-feature .ws-when { margin-top: 14px; }
+
+@media (min-width: 1101px) {
+  .ws-layout:not(.is-solo) .ws-list { grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr); }
+  .ws-layout:not(.is-solo) .ws-list.is-quiet { grid-template-columns: minmax(0, 1fr) minmax(0, 1.72fr); }
+  .ws-layout:not(.is-solo) .ws-row:not(.is-feature):not(.ws-session) { grid-column: 1 / -1; }
+  .ws-layout:not(.is-solo) .ws-session { grid-template-columns: 84px minmax(0, 1fr); grid-template-rows: 1fr auto; align-items: start; column-gap: 18px; row-gap: 20px; }
+  .ws-layout:not(.is-solo) .ws-session .ws-tile { min-height: 84px; }
+  .ws-layout:not(.is-solo) .ws-session .ws-name { font-size: 22px; }
+  .ws-layout:not(.is-solo) .ws-session .ws-act { grid-column: 1 / -1; width: 100%; }
+}
+@media (min-width: 721px) and (max-width: 1100px) { .is-feature .ws-pic { min-height: 280px; } }
+@media (max-width: 720px) {
+  .ws-layout:not(.is-solo) .is-feature { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; padding: 10px 10px 20px; }
+  .is-feature .ws-pic { grid-row: 1; min-height: 0; aspect-ratio: 16 / 10; border-radius: 16px; }
+  .ws-layout:not(.is-solo) .is-feature .ws-tile { grid-row: 1; width: 76px; min-height: 76px; margin: 10px; }
+  .is-feature .ws-main { grid-column: 1; grid-row: 2; margin-top: 18px; padding: 0 10px; }
+  .ws-layout:not(.is-solo) .is-feature .ws-act { grid-column: 1; grid-row: 3; margin: 18px 10px 0; }
+}
+@media (max-width: 420px) { .ws-layout:not(.is-solo) .is-feature .ws-act { justify-self: stretch; width: auto; } }
+html.a11y-still .ws-pic img { transition: none; transform: none !important; }
+@media (prefers-reduced-motion: reduce) { .ws-pic img { transition: none; transform: none !important; } }
+
+/* Refinement: the photo runs to the card's edge, both cards share the same top and bottom lines,
+   and the regular session is a calm tinted card led by its time */
+.ws-layout:not(.is-solo) .is-feature { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr auto; column-gap: 0; padding: 0; overflow: hidden; }
+.is-feature .ws-pic { border-radius: 0; }
+.ws-pic img { object-position: 92% 50%; }
+.ws-layout:not(.is-solo) .is-feature .ws-tile { margin: 18px; background: #fff; }
+.is-feature .ws-main { grid-row: 1; align-self: start; padding: 30px 28px 0 32px; }
+.ws-layout:not(.is-solo) .is-feature .ws-act { grid-row: 2; margin: 24px 28px 30px 32px; }
+.ws-layout:not(.is-solo) .is-feature .ws-name { font-size: clamp(25px, 2.25vw, 32px); }
+.ws-layout:not(.is-solo) .ws-session { background: var(--orange-tint); border-color: transparent; }
+
+@media (min-width: 1101px) {
+  .ws-layout:not(.is-solo) .ws-session { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; row-gap: 0; padding: 30px 32px; }
+  .ws-layout:not(.is-solo) .ws-session .ws-tile { flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 8px; min-height: 0; border-radius: 0; background: none; font-size: 20px; font-weight: 600; line-height: 1; }
+  .ws-layout:not(.is-solo) .ws-session .ws-tile b { font-size: 46px; line-height: 0.9; }
+  .ws-layout:not(.is-solo) .ws-session .ws-main { margin-top: 18px; }
+  .ws-layout:not(.is-solo) .ws-session .ws-name { font-size: 24px; }
+  .ws-layout:not(.is-solo) .ws-session .ws-act { width: 188px; justify-self: start; margin-top: 24px; }
+}
+@media (max-width: 1100px) { .ws-layout:not(.is-solo) .ws-session .ws-tile { background: #fff; } }
+@media (max-width: 720px) {
+  .ws-layout:not(.is-solo) .is-feature { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; padding: 0; }
+  .is-feature .ws-pic { border-radius: 0; }
+  .ws-layout:not(.is-solo) .is-feature .ws-tile { margin: 14px; }
+  .is-feature .ws-main { grid-row: 2; margin-top: 0; padding: 20px 18px 0; }
+  .ws-layout:not(.is-solo) .is-feature .ws-act { grid-row: 3; margin: 18px 18px 20px; }
+}
+html.hc .ws-layout:not(.is-solo) .ws-session { background: #fff; }
+html.a11y-dark .ws-layout:not(.is-solo) .ws-session { background: #000; }
+@media (min-width: 1101px) { html.hc .ws-layout:not(.is-solo) .ws-session .ws-tile, html.a11y-dark .ws-layout:not(.is-solo) .ws-session .ws-tile { border: 0; } }
+
+/* Date at the top of the photo, compact enough to stay above the faces */
+.ws-layout:not(.is-solo) .is-feature .ws-tile { place-self: start; width: 84px; min-height: 78px; margin: 14px; border-radius: 16px; }
+.ws-layout:not(.is-solo) .is-feature .ws-tile b { font-size: 28px; }
+@media (max-width: 720px) {
+  .ws-layout:not(.is-solo) .is-feature .ws-tile { width: 72px; min-height: 62px; margin: 10px; gap: 2px; border-radius: 14px; font-size: 13px; }
+  .ws-layout:not(.is-solo) .is-feature .ws-tile b { font-size: 23px; }
+}
+/* Wider crops (tablets, phones and large screens): zoom in from the top right, so nobody stands behind the date */
+@media (max-width: 1100px), (min-width: 1500px) { .ws-pic img { transform-origin: 100% 0; scale: 1.34; } }
+
+/* Regular session card: status, title and text first, then a fine line and the time with its days, then the button.
+   Same reading order and same lines as the webinar card beside it. */
+@media (min-width: 1101px) {
+  .ws-layout:not(.is-solo) .ws-session { grid-template-rows: auto auto 1fr auto auto auto; }
+  .ws-layout:not(.is-solo) .ws-session .ws-main { display: contents; }
+  .ws-layout:not(.is-solo) .ws-session .ws-kind { grid-row: 1; }
+  .ws-layout:not(.is-solo) .ws-session .ws-name { grid-row: 2; margin-top: 6px; }
+  .ws-layout:not(.is-solo) .ws-session .ws-by { grid-row: 3; margin-top: 8px; }
+  .ws-layout:not(.is-solo) .ws-session .ws-tile { grid-row: 4; align-self: auto; margin-top: 16px; padding-top: 18px; border-top: 1px solid #f1dcc3; font-size: 16px; }
+  .ws-layout:not(.is-solo) .ws-session .ws-tile b { font-size: 34px; }
+  .ws-layout:not(.is-solo) .ws-session .ws-when { grid-row: 5; margin-top: 8px; }
+  .ws-layout:not(.is-solo) .ws-session .ws-act { grid-row: 6; margin-top: 18px; }
+  html.hc .ws-layout:not(.is-solo) .ws-session .ws-tile { border-top: 1px solid #000; }
+  html.a11y-dark .ws-layout:not(.is-solo) .ws-session .ws-tile { border-top: 1px solid #ffe600; }
+}
+.ws-layout .ws-by { text-wrap: pretty; } /* no single word left alone on the last line */

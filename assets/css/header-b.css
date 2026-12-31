@@ -1,0 +1,209 @@
+/* ==========================================================================
+   Header B: Utility-first (the live header).
+   A thin navy strip holds the project line and the text size and Accessibility buttons, then one
+   white row holds the logos, the menu and Log in. On desktop the strip slides away on scroll down
+   and the white row stays pinned. On tablets and phones the strip is hidden, Log in sits beside the
+   menu button, and the text size and Accessibility buttons live inside the menu panel.
+   Loaded after header.css (shared tokens, chips, Log in button, menu button) on every page.
+   ========================================================================== */
+
+/* Anchors must not hide under the taller pinned bar */
+/* Anchor links must stop below the pinned white row. The offset sits on the targets (scroll-margin), not on the page
+   (scroll-padding), because page-wide padding also made keyboard focus on header controls scroll the page. */
+html:has([data-hdr="b"]) { scroll-padding-top: 0; }
+html:has([data-hdr="b"]) main [id], html:has([data-hdr="b"]) .site-footer[id] { scroll-margin-top: 124px; }
+@media (max-width: 1280px) { html:has([data-hdr="b"]) main [id], html:has([data-hdr="b"]) .site-footer[id] { scroll-margin-top: 28px; } }
+
+[data-hdr="b"] .hdr-top { background: var(--hdr-navy); border-bottom: 0; }
+[data-hdr="b"] .hdr-top-inner { min-height: 48px; padding-block: 0; }
+.hdrb-initiative { margin: 0; color: #fff; font: 600 13px/1 var(--font); letter-spacing: 0.01em; }
+[data-hdr="b"] .hdr-tools { gap: 8px; }
+
+.hdrb-main { background: var(--white); border-bottom: 1px solid var(--hdr-line); }
+.hdrb-main-inner {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  max-width: var(--max);
+  min-height: 112px;
+  margin-inline: auto;
+  padding: 16px var(--hdr-gap);
+}
+[data-hdr="b"] .hdr-nav { flex: 1 1 auto; margin-left: 16px; }
+[data-hdr="b"] .hdr-list { gap: 4px; }
+[data-hdr="b"] .hdr-link { height: 44px; border-radius: 0; color: var(--hdr-navy); }
+[data-hdr="b"] .hdr-link:hover { background: none; color: var(--hdr-accent); }
+[data-hdr="b"] .hdr-link:focus-visible { outline-color: var(--hdr-navy); }
+[data-hdr="b"] .hdr-item.is-current > .hdr-link {
+  background: none;
+  color: var(--hdr-accent);
+  box-shadow: inset 0 -3px 0 var(--hdr-accent);
+}
+.hdrb-actions { display: flex; align-items: center; gap: 14px; margin-left: auto; flex-shrink: 0; }
+.hdrb-panel-tools { display: none; }
+[data-hdr="b"] .hdr-login { height: 46px; padding: 0 26px; border-radius: 999px; font-size: 15px; }
+
+/* The thin strip is 48px tall. The script measures it; this is the fallback if it has not run yet */
+.site-header[data-hdr="b"] { --hdr-top-h: 48px; }
+
+/* Desktop menu: centred between the logos and Log in, and every item as tall as the row, so the
+   current page's underline sits just under its label. Side margins, link padding and text size all
+   grow with the window (1281px up to about 1600px), so the menu keeps similar breathing room. */
+@media (min-width: 1281px) {
+  html:has([data-hdr="b"]) { --hdr-gap: clamp(32px, calc(32px + (100vw - 1281px) * 0.2), 64px); }
+  /* Where the menu has room, the header uses the same side margin as the banner so the logo and Log in line up with it */
+  .hdrb-main-inner { gap: 16px; }
+  [data-hdr="b"] .hdr-nav { display: flex; flex: 1 1 auto; align-self: stretch; justify-content: center; min-width: 0; margin: -16px 0; }
+  [data-hdr="b"] .hdr-list { gap: 0; align-self: stretch; align-items: stretch; }
+  [data-hdr="b"] .hdr-item { display: flex; }
+  [data-hdr="b"] .hdr-link {
+    height: auto;
+    padding: 0 clamp(11px, calc(11px + (100vw - 1281px) * 0.025), 20px);
+    font-size: clamp(14px, calc(14px + (100vw - 1281px) * 0.00625), 15px);
+    font-weight: 600;
+  }
+  /* The current page has an underline just under its label (not on the row edge); hover only changes the colour */
+  [data-hdr="b"] .hdr-item.is-current > .hdr-link { box-shadow: none; text-decoration: underline; text-decoration-color: var(--hdr-accent); text-decoration-thickness: 3px; text-underline-offset: 9px; text-decoration-skip-ink: none; }
+
+  /* In the navy strip the Accessibility button is a bordered chip with its label, like the text size buttons
+     (a11y-drawer.css makes it a round icon for the older navy-bar arrangement) */
+  .site-header[data-hdr="b"] .hdr-chip--a11y {
+    gap: 8px;
+    width: auto;
+    height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--hdr-muted);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--white);
+    font-size: 14px;
+    box-shadow: none;
+  }
+  .site-header[data-hdr="b"] .hdr-chip--a11y svg { width: 20px; height: 20px; }
+  .site-header[data-hdr="b"] .hdr-chip--a11y:hover { background: rgba(255, 255, 255, 0.12); color: var(--white); transform: none; }
+  .site-header[data-hdr="b"] .hdr-chip--a11y[aria-expanded="true"] { background: rgba(255, 255, 255, 0.18); color: var(--white); }
+  .site-header[data-hdr="b"] .hdr-chip--a11y:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+}
+
+/* Tablet and phone: strip hidden, Log in beside the menu button, the menu opens as a navy panel */
+@media (min-width: 1400px) {
+  html:has([data-hdr="b"]) { --hdr-gap: var(--gutter); }
+}
+
+@media (max-width: 1280px) {
+  .hdrb-main-inner { flex-wrap: wrap; gap: 10px 12px; min-height: 0; padding-block: 10px; }
+  .hdrb-actions { display: contents; }
+  [data-hdr="b"] .hdr-nav {
+    display: none;
+    order: 9;
+    flex: 1 1 100%;
+    margin: 0;
+    padding: 8px 8px 14px;
+    border-radius: 12px;
+    background: var(--hdr-navy);
+  }
+  [data-hdr="b"] .hdr-nav.is-open { display: block; }
+  [data-hdr="b"] .hdr-list { flex-direction: column; align-items: stretch; gap: 2px; }
+  [data-hdr="b"] .hdr-link { height: 48px; padding: 0 14px; border-radius: 8px; color: var(--white); font-size: 16px; }
+  [data-hdr="b"] .hdr-link:hover { background: rgba(255, 255, 255, 0.12); color: var(--white); }
+  [data-hdr="b"] .hdr-link:focus-visible { outline-color: var(--white); }
+  [data-hdr="b"] .hdr-item.is-current > .hdr-link { background: var(--hdr-accent); color: var(--hdr-ink); box-shadow: none; }
+  /* The text size and Accessibility buttons now live in the slim bar above, so the menu panel does not repeat them */
+  .hdrb-panel-tools { display: none; }
+}
+
+/* ---------- Tablet and phone: a slim navy utility bar (text size + Accessibility) above the logo row ---------- */
+@media (max-width: 1280px) {
+  [data-hdr="b"] .hdr-top-inner { flex-wrap: nowrap; gap: 12px; min-height: 40px; padding-block: 5px; }
+  .hdrb-initiative { display: none; }
+  .hdrb-strip-right { flex: 1 1 auto; min-width: 0; }
+  .hdrb-strip-right .hdr-ql, .hdrb-strip-right .hdr-sep { display: none; }
+  [data-hdr="b"] .hdrb-strip-right .hdr-tools { flex: 1 1 auto; flex-wrap: nowrap; gap: 6px; margin: 0; padding: 0; border: 0; }
+  [data-hdr="b"] .hdrb-strip-right .hdr-chip { height: 30px; padding: 0 10px; font-size: 13px; }
+  [data-hdr="b"] .hdrb-strip-right .hdr-chip--a11y { margin-left: auto; gap: 6px; }
+}
+/* Wider tablets have room for the initiative line on the left */
+@media (min-width: 901px) and (max-width: 1280px) {
+  .hdrb-initiative { display: block; }
+  .hdrb-strip-right { flex: 0 0 auto; margin-left: auto; }
+  [data-hdr="b"] .hdrb-strip-right .hdr-tools { flex: 0 0 auto; }
+  [data-hdr="b"] .hdrb-strip-right .hdr-chip--a11y { margin-left: 8px; }
+}
+
+/* ---------- High contrast ---------- */
+html.hc [data-hdr="b"] .hdr-top { background: #000; }
+html.hc [data-hdr="b"] .hdr-link:hover,
+html.hc [data-hdr="b"] .hdr-item.is-current > .hdr-link { color: #000; }
+html.hc [data-hdr="b"] .hdr-item.is-current > .hdr-link { text-decoration-color: #000; }
+@media (max-width: 1280px) {
+  html.hc [data-hdr="b"] .hdr-nav { background: #000; }
+  html.hc [data-hdr="b"] .hdr-link:hover,
+  html.hc [data-hdr="b"] .hdr-item.is-current > .hdr-link { color: #fff; background: #333; box-shadow: none; }
+}
+
+/* ==========================================================================
+   No grey line under the header by default. At the top of the page the white row simply meets the page;
+   once the visitor scrolls, the header's soft shadow (styles.css .is-scrolled) separates it from the content.
+   ========================================================================== */
+.hdrb-main { border-bottom: 0; }
+html.hc .hdrb-main { border-bottom: 2px solid #000; }
+
+/* Tighter space between the white logo row and the first banner (was up to 32px on top of the row's own 16px) */
+.site-header + main > .hero { padding-top: clamp(8px, 0.9vw, 12px); }
+
+/* Desktop menu in Regular weight (400) for every item, including the current page */
+@media (min-width: 1281px) {
+  [data-hdr="b"] .hdr-link,
+  [data-hdr="b"] .hdr-item.is-current > .hdr-link { font-weight: 400; }
+}
+
+/* Desktop menu: the current page is Bold (700); every other item stays Regular */
+@media (min-width: 1281px) {
+  [data-hdr="b"] .hdr-item.is-current > .hdr-link { font-weight: 700; }
+}
+
+/* "An initiative of Sri Aurobindo Society - Rupantar" in Regular weight */
+.hdrb-initiative { font-weight: 400; }
+
+/* Inner pages: the banner sits the same distance under the header as the Home banner */
+.site-header + main > .lp-hero { padding-top: clamp(8px, 0.9vw, 12px); }
+
+/* Desktop menu text 1px larger (15px at 1281px wide, rising to 16px) */
+@media (min-width: 1281px) {
+  [data-hdr="b"] .hdr-link { font-size: clamp(15px, calc(15px + (100vw - 1281px) * 0.00625), 16px); }
+}
+
+/* The thin divider between the two logos is as tall as the logos next to it */
+.hdr-div { height: 80px; }
+@media (max-width: 1280px) { .hdr-div { height: 50px; } }
+@media (max-width: 640px)  { .hdr-div { height: 44px; } }
+
+/* Darker divider line between the two logos */
+.hdr-div { background: #c0c7d6; }
+html.hc .hdr-div { background: #000; }
+
+/* Muli Bold carries taller built-in line metrics than Muli Regular, which drops the bold current-page label about 2px
+   below its neighbours; this lifts it back onto the same baseline (desktop menu) */
+@media (min-width: 1281px) {
+  [data-hdr="b"] .hdr-item.is-current > .hdr-link { padding-bottom: 0.3em; }
+}
+
+/* Tablet and phone, scrolled: scrolling up brings back only the white row; the utility strip returns at the top of the page */
+@media (max-width: 1280px) {
+  .site-header[data-hdr="b"].is-tucked:not(.is-hidden) { transform: translateY(calc(-1 * var(--hdr-top-h, 40px))); }
+  .site-header[data-hdr="b"] .hdr-top { transition: visibility 0s; }
+  .site-header[data-hdr="b"].is-tucked .hdr-top { visibility: hidden; transition: visibility 0s linear 0.4s; }
+}
+
+/* Very small phones: slightly smaller logos and Log in, so the menu button stays on the same line */
+@media (max-width: 345px) {
+  .site-header[data-hdr="b"] .hdrb-main-inner { flex-wrap: nowrap; gap: 8px; }
+  .site-header[data-hdr="b"] .hdr-brand { gap: 8px; min-width: 0; }
+  .site-header[data-hdr="b"] .hdr-logo-r img { height: 38px; width: auto; }
+  .site-header[data-hdr="b"] .hdr-pi img { height: 36px; width: auto; }
+  .site-header[data-hdr="b"] .hdr-login { padding-inline: 16px; font-size: 15px; }
+  .site-header[data-hdr="b"] :is(.hdr-login, .hdr-toggle) { flex-shrink: 0; }
+}
+
+/* Log in button: Regular weight, like the other buttons */
+.site-header .hdr-login { font-weight: 400; }

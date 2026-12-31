@@ -1,0 +1,127 @@
+/* ==========================================================================
+   Header extras: the Quick Links dropdown.
+   Desktop: in the navy strip, to the left of the text-size buttons.
+   Tablet and phone (1280px and narrower): inside the opened menu.
+   ========================================================================== */
+
+/* ---------- Desktop strip ---------- */
+.hdrb-strip-right { display: flex; align-items: center; gap: 0; }
+.hdr-sep { width: 1px; height: 20px; margin: 0 14px; background: rgba(255, 255, 255, 0.22); }
+.hdrb-panel-extra { display: none; }
+
+/* Quick Links button */
+.hdr-ql { position: relative; }
+.hdr-ql-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 11px 0 13px;
+  border: 1px solid var(--hdr-muted);
+  border-radius: 6px;
+  color: var(--white);
+  font: 700 14px/1 var(--font);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.hdr-ql-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.25s ease; }
+.hdr-ql-btn:hover, .hdr-ql-btn[aria-expanded="true"] { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.6); }
+.hdr-ql-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.hdr-ql-btn:focus-visible { outline: 3px solid var(--hdr-accent, #ff8400); outline-offset: 2px; }
+
+/* The dropdown list */
+.hdr-ql-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 60;
+  min-width: 300px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 26px 48px -18px rgba(10, 18, 48, 0.5), 0 0 0 1px rgba(10, 18, 48, 0.06);
+  animation: hdrQlIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hdr-ql-menu[hidden] { display: none; }
+.hdr-ql-menu::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: 22px;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px 0 0 0;
+  background: #fff;
+  box-shadow: -1px -1px 0 rgba(10, 18, 48, 0.06);
+  transform: rotate(45deg);
+}
+.hdr-ql-menu a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 14px;
+  border-radius: 9px;
+  color: var(--hdr-ink, #141a1f);
+  font: 600 14.5px/1.3 var(--font);
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.hdr-ql-menu a::after { content: ""; flex: none; width: 14px; height: 14px; background: currentColor; opacity: 0; transform: translateX(-4px); transition: opacity 0.18s ease, transform 0.18s ease;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; }
+.hdr-ql-menu a:hover, .hdr-ql-menu a:focus-visible { background: #fff1e0; color: #ff8400; }
+.hdr-ql-menu a:hover::after, .hdr-ql-menu a:focus-visible::after { opacity: 1; transform: none; }
+.hdr-ql-menu a:focus-visible { outline: 2px solid #ff8400; outline-offset: -2px; }
+.hdr-ql-menu li + li { margin-top: 1px; }
+@keyframes hdrQlIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Tablet and phone: inside the opened menu ---------- */
+@media (max-width: 1280px) {
+  /* The pinned header must never be taller than the screen: the opened menu scrolls inside itself */
+  .site-header[data-hdr="b"] .hdr-nav { max-height: calc(100vh - 84px); max-height: calc(100dvh - 84px); overflow-y: auto; overscroll-behavior: contain; }
+  .hdrb-panel-extra { display: flex; flex-direction: column; gap: 12px; padding: 14px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.18); margin-top: 6px; }
+  .hdrb-panel-extra .hdr-ql { width: 100%; }
+  .hdrb-panel-extra .hdr-ql-btn { width: 100%; justify-content: space-between; height: 42px; font-size: 15px; }
+  .hdrb-panel-extra .hdr-ql-menu {
+    position: static;
+    min-width: 0;
+    margin-top: 8px;
+    padding: 6px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: none;
+    animation: none;
+  }
+  .hdrb-panel-extra .hdr-ql-menu::before { display: none; }
+  .hdrb-panel-extra .hdr-ql-menu a { color: #fff; padding: 12px; }
+  .hdrb-panel-extra .hdr-ql-menu a:hover, .hdrb-panel-extra .hdr-ql-menu a:focus-visible { background: rgba(255, 255, 255, 0.14); color: #fff; }
+}
+
+/* ---------- High contrast, reduced motion, print ---------- */
+html.hc .hdr-ql-btn { border-color: #fff; }
+html.hc .hdr-ql-btn:hover, html.hc .hdr-ql-btn[aria-expanded="true"] { background: #fff; color: #000; }
+html.hc .hdr-sep { background: #fff; }
+html.hc .hdr-ql-menu { background: #000; box-shadow: 0 0 0 2px #fff; }
+html.hc .hdr-ql-menu::before { background: #000; box-shadow: -2px -2px 0 #fff; }
+html.hc .hdr-ql-menu a { color: #fff; }
+html.hc .hdr-ql-menu a:hover, html.hc .hdr-ql-menu a:focus-visible { background: #fff; color: #000; }
+@media (prefers-reduced-motion: reduce) { .hdr-ql-menu { animation: none; } .hdr-ql-btn svg, .hdr-ql-menu a, .hdr-ql-menu a::after { transition: none; } }
+html.a11y-still .hdr-ql-menu { animation: none; }
+@media print { .hdr-ql, .hdr-sep { display: none; } }
+
+/* ==========================================================================
+   Quick Links: one plain list
+   ========================================================================== */
+.hdr-ql-menu ul { margin: 0; padding: 0; list-style: none; }
+/* Links that leave the site show a small up-right arrow all the time (the others show a right arrow on hover) */
+.hdr-ql-menu a[target="_blank"]::after {
+  opacity: 0.5;
+  transform: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.hdr-ql-menu a[target="_blank"]:hover::after, .hdr-ql-menu a[target="_blank"]:focus-visible::after { opacity: 1; }

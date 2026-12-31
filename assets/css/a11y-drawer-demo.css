@@ -1,0 +1,154 @@
+/* ==========================================================================
+   Accessibility drawer demos (a11y-drawer-demo.html)
+   Both demos: the accessibility panel slides in from the right.
+   Demo 1: an icon button in the header opens a full-height drawer over a dimmed page; focus stays inside it.
+   Demo 2: the header stays clean; a tab on the right edge opens a floating panel that does not block the page.
+   The panel itself (a11y-panel2.css) is reused; this file only changes where it sits and how it opens.
+   ========================================================================== */
+
+html[data-drawer] #pa-panel .pa-sec:last-child { border-bottom: 0; }
+
+/* ---------- Drawer geometry shared by both demos: narrow single column ---------- */
+html[data-drawer] .pa { transform-origin: right center; }
+
+/* ---------- Demo 1: header icon + full-height drawer over a dimmed page ---------- */
+html[data-drawer="1"] .pa {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(600px, 100vw);
+  height: 100vh;
+  max-height: none;
+  border-radius: 0;
+  opacity: 1;
+  box-shadow: -28px 0 70px -24px rgba(10, 20, 50, 0.55), 0 0 0 1px rgba(27, 43, 91, 0.06);
+  transform: translateX(104%);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.38s;
+}
+html[data-drawer="1"] .pa.is-open {
+  transform: none;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.demo-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 390;
+  background: rgba(14, 26, 61, 0.42);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+html[data-drawer="1"].pa-open .demo-scrim { opacity: 1; visibility: visible; transition: opacity 0.3s ease; }
+
+/* The header icon: a round navy button with a white accessibility figure (the text label stays for screen readers) */
+@media (min-width: 1281px) {
+  html[data-drawer="1"] .site-header[data-bar="login"] .hdr-tools--top .hdr-chip--a11y {
+    width: 40px;
+    height: 40px;
+    gap: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--hdr-navy);
+    color: var(--white);
+    font-size: 0;
+    box-shadow: 0 6px 16px -8px rgba(27, 43, 91, 0.7);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+  html[data-drawer="1"] .site-header[data-bar="login"] .hdr-tools--top .hdr-chip--a11y svg { width: 24px; height: 24px; }
+  html[data-drawer="1"] .site-header[data-bar="login"] .hdr-tools--top .hdr-chip--a11y:hover { background: var(--hdr-accent); color: var(--hdr-ink); transform: translateY(-1px); }
+  html[data-drawer="1"] .site-header[data-bar="login"] .hdr-tools--top .hdr-chip--a11y[aria-expanded="true"] { background: var(--hdr-accent); color: var(--hdr-ink); }
+  html[data-drawer="1"] .site-header[data-bar="login"] .hdr-tools--top .hdr-chip--a11y:focus-visible { outline: 3px solid var(--hdr-accent); outline-offset: 3px; }
+}
+
+/* ---------- Demo 2: clean header, a tab on the right edge, a floating panel that does not block the page ---------- */
+html[data-drawer="2"] .site-header .hdr-tools { display: none !important; }
+html[data-drawer="2"] .pa {
+  top: 16px;
+  right: 16px;
+  bottom: 16px;
+  width: min(460px, calc(100vw - 32px));
+  height: auto;
+  max-height: none;
+  border-radius: 24px;
+  opacity: 1;
+  transform: translateX(calc(100% + 40px));
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.38s;
+}
+html[data-drawer="2"] .pa.is-open {
+  transform: none;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.demo-tab {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  z-index: 380;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 66px;
+  border-radius: 18px 0 0 18px;
+  background: var(--hdr-navy, #1b2b5b);
+  color: #fff;
+  box-shadow: -8px 10px 24px -10px rgba(14, 26, 61, 0.55);
+  transform: translateY(-50%);
+  transition: width 0.25s var(--ease-out, ease), background-color 0.2s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.demo-tab svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.demo-tab:hover { width: 64px; background: var(--hdr-accent, #ff8400); color: var(--hdr-ink, #141a1f); }
+.demo-tab:focus-visible { outline: 3px solid var(--hdr-accent, #ff8400); outline-offset: 3px; }
+html[data-drawer="2"] .demo-tab { display: inline-flex; }
+html[data-drawer="2"].pa-open .demo-tab { transform: translate(110%, -50%); }
+
+/* ---------- Switcher (demo chrome, not part of the design) ---------- */
+.demo-switch {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 350;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: #0e1a3d;
+  box-shadow: 0 14px 30px -12px rgba(14, 26, 61, 0.7);
+  transform: translateX(-50%);
+}
+.demo-switch button {
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 999px;
+  color: #cdd6ee;
+  font: 700 14px/1 var(--font, "Muli", sans-serif);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.demo-switch button:hover { background: rgba(255, 255, 255, 0.12); }
+.demo-switch button[aria-pressed="true"] { background: #ff8400; color: #141a1f; }
+.demo-switch button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.demo-note {
+  position: fixed;
+  left: 50%;
+  bottom: 72px;
+  z-index: 350;
+  width: min(540px, calc(100vw - 32px));
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: #0e1a3d;
+  color: #fff;
+  font: 600 13px/1.45 var(--font, "Muli", sans-serif);
+  text-align: center;
+  transform: translateX(-50%);
+}
+.demo-note b { color: #ff8400; }
+@media (max-width: 640px) {
+  .demo-note { bottom: 66px; font-size: 12px; }
+  html[data-drawer="2"] .demo-tab { top: auto; bottom: 150px; width: 52px; height: 52px; border-radius: 18px 0 0 18px; transform: none; }
+  html[data-drawer="2"].pa-open .demo-tab { transform: translateX(110%); }
+  html[data-drawer="2"] .pa { top: 0; right: 0; bottom: 0; width: 100vw; border-radius: 0; }
+}
+html.pa-open .demo-note { display: none; }

@@ -1,0 +1,66 @@
+/* ==========================================================================
+   Site footer layout, shared by every page so the footer is identical everywhere.
+   Explore = the six main pages; Quick Links = the seven links from the sitemap document.
+   (The colours, office block, map and legal row come from styles.css.)
+   ========================================================================== */
+
+/* ---------- Columns: Explore + Quick Links | Delhi Head Office | map ---------- */
+.footer-inner {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 64px;
+}
+@media (min-width: 1240px) {
+  .footer-inner { grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr) minmax(0, 1fr); gap: 48px; }
+}
+@media (min-width: 1440px) {
+  .footer-inner { grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.72fr) minmax(0, 1fr); }
+}
+@media (max-width: 1239.98px) {
+  .footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+  .footer-map { grid-column: 1 / -1; justify-self: center; max-width: 520px; }
+}
+@media (max-width: 640px) {
+  .footer-inner { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Explore and Quick Links: two titled lists side by side, plain text ---------- */
+.footer-quick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+.quick-list { margin-top: 18px; }
+.quick-list a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 0;
+  font-size: 14px;
+  line-height: 1.35;
+  color: #fff;
+  transition: color 0.2s ease;
+}
+.quick-list a:hover, .quick-list a:focus-visible { color: var(--orange); }
+.quick-list a:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 4px; }
+@media (min-width: 1440px) { .quick-list a { font-size: 14.5px; } }
+
+/* Tablet and small laptop: the two lists take the full row; office and map share the next */
+@media (min-width: 641px) and (max-width: 1239.98px) {
+  .footer-quick { grid-column: 1 / -1; column-gap: 48px; }
+  .footer-map { grid-column: auto; justify-self: stretch; max-width: none; } /* beside the office details */
+}
+/* Phone: still side by side; stacked on very narrow screens */
+@media (max-width: 640px) {
+  .footer-quick { column-gap: 20px; }
+}
+@media (max-width: 339px) {
+  .footer-quick { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quick-list a { transition: none; }
+}
+
+/* ---------- Address wraps in the narrower map column, and stays on one line at 1440px and wider ---------- */
+.site-footer .footer-map .addr-l1 { white-space: normal; }
+@media (min-width: 1440px) {
+  .site-footer .footer-map .addr-l1 { white-space: nowrap; }
+}
+
+/* ---------- Shorter footer map ---------- */
+.footer-map-link img { height: 150px; }

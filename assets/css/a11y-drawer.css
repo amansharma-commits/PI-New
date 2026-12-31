@@ -1,0 +1,251 @@
+/* ==========================================================================
+   Accessibility drawer (used with a11y-panel2.css and a11y-drawer.js)
+   The panel slides in from the right over a dimmed page; the header shows a round accessibility icon.
+   ========================================================================== */
+
+#pa-panel .pa-sec:last-child { border-bottom: 0; }
+
+/* ---------- Drawer: full height, slides in from the right ---------- */
+.pa {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(600px, 100vw);
+  height: 100vh;
+  max-height: none;
+  border-radius: 0;
+  opacity: 1;
+  box-shadow: -28px 0 70px -24px rgba(10, 20, 50, 0.55), 0 0 0 1px rgba(27, 43, 91, 0.06);
+  transform: translateX(104%);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.38s;
+}
+.pa.is-open {
+  transform: none;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (max-width: 640px) {
+  .pa { width: 100vw; border-radius: 0; }
+}
+
+/* ---------- Dimmed page behind the open drawer ---------- */
+.pa-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 390;
+  background: rgba(14, 26, 61, 0.42);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+html.pa-open .pa-scrim { opacity: 1; visibility: visible; transition: opacity 0.3s ease; }
+
+/* ---------- Header icon: a round white button with a navy accessibility figure on the navy bar ---------- */
+@media (min-width: 1281px) {
+  .site-header .hdr-chip--a11y {
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    gap: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--hdr-navy, #1b2b5b);
+    font-size: 0;
+    box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.55);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+  .site-header .hdr-chip--a11y svg { width: 24px; height: 24px; }
+  .site-header .hdr-chip--a11y:hover { background: var(--hdr-accent, #ff8400); color: var(--hdr-ink, #141a1f); transform: translateY(-1px); }
+  .site-header .hdr-chip--a11y[aria-expanded="true"] { background: var(--hdr-accent, #ff8400); color: var(--hdr-ink, #141a1f); }
+  .site-header .hdr-chip--a11y:focus-visible { outline: 3px solid var(--hdr-accent, #ff8400); outline-offset: 3px; }
+}
+
+/* ==========================================================================
+   Sticky Accessibility tab: right edge, middle of the screen, label reading top to bottom.
+   Minimal: flat navy like the header, a bold white accessibility figure and a small tracked label. Orange on hover.
+   It stays under the dimmed page while the drawer is open.
+   ========================================================================== */
+.pa-tab {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  z-index: 380;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 42px;
+  padding: 14px 0 16px;
+  border: 0;
+  border-radius: 12px 0 0 12px;
+  background: #1b2b5b;
+  color: #fff;
+  box-shadow: -8px 12px 24px -14px rgba(10, 18, 48, 0.6);
+  font: 600 11.5px/1 var(--font, "Muli", sans-serif);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  /* Hidden at the top of the page (the header button is showing there); slides in from the edge once scrolled */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(110%, -50%);
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.4s,
+    width 0.25s var(--ease-out, ease), background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+html.pa-scrolled .pa-tab {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(-50%);
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s,
+    width 0.25s var(--ease-out, ease), background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+/* The utility-bar button fades out while the page is scrolled (the edge tab takes over) and comes back at the top */
+@media all {
+  .site-header .hdr-top .hdr-chip--a11y { transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+  html.pa-scrolled .site-header .hdr-top .hdr-chip--a11y {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-6px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s;
+  }
+}
+/* Desktop: when scrolling up brings the utility strip back, its Accessibility button comes back with it */
+@media (min-width: 1281px) {
+  html.pa-scrolled .site-header:not(.is-hidden) .hdr-top .hdr-chip--a11y {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+}
+/* Orange layer that fades in on hover */
+.pa-tab::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--hdr-accent, #ff8400); opacity: 0; transition: opacity 0.25s ease; }
+.pa-tab-ic { display: grid; place-items: center; width: 26px; height: 26px; color: #fff; transition: color 0.25s ease; }
+.pa-tab-ic svg { width: 24px; height: 24px; fill: currentColor; stroke: none; }
+.pa-tab-t { writing-mode: vertical-rl; white-space: nowrap; opacity: 0.92; }
+.pa-tab:hover, .pa-tab:focus-visible { width: 46px; color: #141a1f; }
+.pa-tab:hover::after, .pa-tab:focus-visible::after { opacity: 1; }
+.pa-tab:hover .pa-tab-ic, .pa-tab:focus-visible .pa-tab-ic { color: #141a1f; }
+.pa-tab:hover .pa-tab-t, .pa-tab:focus-visible .pa-tab-t { opacity: 1; }
+.pa-tab:focus-visible { outline: 3px solid #ff8400; outline-offset: 3px; }
+.pa-tab:active { filter: brightness(0.97); }
+@media (max-width: 640px) {
+  .pa-tab { width: 40px; padding: 10px 0; border-radius: 12px 0 0 12px; }
+  .pa-tab-t { display: none; }
+  .pa-tab:hover, .pa-tab:focus-visible { width: 44px; }
+}
+@media print { .pa-tab { display: none; } }
+html.a11y-still .pa-tab, html.a11y-still .pa-tab::after, html.a11y-still .pa-tab-ic { transition: none; }
+html.hc .pa-tab { border: 2px solid #fff; border-right: 0; background: #000; color: #fff; box-shadow: none; }
+html.hc .pa-tab::after { display: none; }
+html.hc .pa-tab-ic { color: #fff; }
+html.hc .pa-tab:hover, html.hc .pa-tab:focus-visible { background: #fff; color: #000; }
+html.hc .pa-tab:hover .pa-tab-ic, html.hc .pa-tab:focus-visible .pa-tab-ic { color: #000; }
+@media (prefers-reduced-motion: reduce) {
+  .pa-tab, html.pa-scrolled .pa-tab, .site-header .hdr-top .hdr-chip--a11y, html.pa-scrolled .site-header .hdr-top .hdr-chip--a11y { transition: none; }
+}
+html.a11y-still .site-header .hdr-top .hdr-chip--a11y, html.a11y-still.pa-scrolled .pa-tab { transition: none; }
+
+/* ==========================================================================
+   Edge tab: icon only. The name comes from aria-label; a small label slides out to the left on hover and keyboard focus.
+   ========================================================================== */
+.pa-tab { width: 48px; height: 52px; padding: 0; gap: 0; justify-content: center; border-radius: 14px 0 0 14px; }
+.pa-tab-t { display: none; }
+.pa-tab-ic { width: 30px; height: 30px; }
+.pa-tab-ic svg { width: 28px; height: 28px; }
+.pa-tab:hover, .pa-tab:focus-visible { width: 54px; }
+.pa-tab-tip {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 12px);
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #1b2b5b;
+  color: #fff;
+  font: 600 13px/1 var(--font, "Muli", sans-serif);
+  letter-spacing: 0.02em;
+  text-transform: none;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px -10px rgba(10, 18, 48, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(8px, -50%);
+  transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pa-tab:hover .pa-tab-tip, .pa-tab:focus-visible .pa-tab-tip { opacity: 1; transform: translate(0, -50%); }
+@media (max-width: 640px) {
+  .pa-tab { width: 44px; height: 48px; padding: 0; border-radius: 12px 0 0 12px; }
+  .pa-tab:hover, .pa-tab:focus-visible { width: 44px; }
+  .pa-tab-tip { display: none; }
+}
+html.hc .pa-tab-tip { background: #fff; color: #000; border: 2px solid #000; }
+html.a11y-still .pa-tab-tip { transition: none; }
+
+/* ==========================================================================
+   Edge tab entrance: a springy slide-in, the icon pops, and (first time per visit) a pulsing ring and the label peeking out.
+   A 3px orange edge makes the tab stand out against the page.
+   ========================================================================== */
+.pa-tab { border-left: 3px solid var(--hdr-accent, #ff8400); box-shadow: -10px 14px 28px -14px rgba(10, 18, 48, 0.7); }
+html.pa-scrolled .pa-tab {
+  transition: opacity 0.35s ease, transform 0.7s cubic-bezier(0.34, 1.45, 0.64, 1), visibility 0s,
+    width 0.25s var(--ease-out, ease), background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+html.pa-scrolled .pa-tab-ic { animation: pa-tab-pop 0.6s 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes pa-tab-pop {
+  0% { transform: scale(0.35) rotate(-24deg); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+/* Pulsing ring (first appearance only) */
+.pa-tab::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.pa-tab--intro::before { animation: pa-tab-ring 1.4s ease-out 0.6s 3; }
+@keyframes pa-tab-ring {
+  0% { box-shadow: 0 0 0 0 rgba(255, 132, 0, 0.7); }
+  100% { box-shadow: 0 0 0 20px rgba(255, 132, 0, 0); }
+}
+/* The label peeks out beside the icon while the cue plays, then slides back */
+.pa-tab--intro .pa-tab-tip { opacity: 1; transform: translate(0, -50%); transition-delay: 0.8s; }
+@media (prefers-reduced-motion: reduce) {
+  html.pa-scrolled .pa-tab-ic, .pa-tab--intro::before { animation: none; }
+  html.pa-scrolled .pa-tab { transition: opacity 0.2s ease, visibility 0s; }
+  .pa-tab--intro .pa-tab-tip { transition-delay: 0s; }
+}
+html.a11y-still.pa-scrolled .pa-tab-ic, html.a11y-still .pa-tab--intro::before { animation: none; }
+html.a11y-still.pa-scrolled .pa-tab { transition: none; }
+html.hc .pa-tab { border-left: 3px solid #fff; }
+html.hc .pa-tab--intro::before { animation: none; }
+
+/* ==========================================================================
+   Edge tab entrance as a keyframe ANIMATION (not a transition). It plays every time the tab appears:
+   it flies in from the edge, overshoots, settles, then a ring pulses three times and the label peeks out (about 4.5s in all).
+   ========================================================================== */
+html.pa-scrolled .pa-tab { animation: pa-tab-enter 0.95s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes pa-tab-enter {
+  0%   { transform: translate(130%, -50%); opacity: 0; }
+  55%  { transform: translate(-14px, -50%); opacity: 1; }
+  78%  { transform: translate(4px, -50%); }
+  100% { transform: translate(0, -50%); opacity: 1; }
+}
+/* Stronger ring, starting once the tab has landed */
+.pa-tab--intro::before { animation: pa-tab-ring 1.2s ease-out 0.95s 3; }
+@keyframes pa-tab-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(255, 132, 0, 0.85); }
+  100% { box-shadow: 0 0 0 24px rgba(255, 132, 0, 0); }
+}
+.pa-tab--intro .pa-tab-tip { transition-delay: 1s; }
+@media (prefers-reduced-motion: reduce) { html.pa-scrolled .pa-tab { animation: none; } }
+html.a11y-still.pa-scrolled .pa-tab { animation: none; }
+
+/* ==========================================================================
+   Phones: the edge tab is only as wide as the page margin, so it never covers text
+   ========================================================================== */
+@media (max-width: 640px) {
+  .pa-tab { width: clamp(24px, var(--gutter, 26px), 30px); height: 48px; border-left-width: 2px; border-radius: 10px 0 0 10px; }
+  .pa-tab:hover, .pa-tab:focus-visible { width: clamp(24px, var(--gutter, 26px), 30px); }
+  .pa-tab-ic { width: 20px; height: 20px; }
+  .pa-tab-ic svg { width: 18px; height: 18px; }
+}
